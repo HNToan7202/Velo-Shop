@@ -1,0 +1,209 @@
+import React, { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { ANNOUNCEMENTS } from '../data/products';
+import { useStore } from '../context/StoreContext';
+
+export const Header: React.FC = () => {
+  const [announcementIdx, setAnnouncementIdx] = useState(0);
+  const [phoneInput, setPhoneInput] = useState('0903 456 789');
+  const {
+    totalCartCount,
+    searchQuery,
+    setSearchQuery,
+    setIsChatOpen,
+    isLoginOpen,
+    setIsLoginOpen,
+    userPhone,
+    loginUser,
+    logoutUser,
+  } = useStore();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const cycleAnnouncement = (dir: number) => {
+    setAnnouncementIdx(
+      (prev) => (prev + dir + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length,
+    );
+  };
+
+  const handleNavClick = (tab: string) => {
+    if (tab === 'FLASH SALE') {
+      navigate('/?filter=flash-sale');
+    } else if (tab === 'Phụ Kiện') {
+      navigate('/');
+    } else {
+      navigate('/');
+    }
+  };
+
+  return (
+    <>
+      <div className="announcement-bar" data-name="AnnouncementBar">
+        <button
+          type="button"
+          className="announcement-arrow"
+          aria-label="Thông báo trước"
+          onClick={() => cycleAnnouncement(-1)}
+        >
+          ‹
+        </button>
+        <p className="announcement-text">{ANNOUNCEMENTS[announcementIdx]}</p>
+        <button
+          type="button"
+          className="announcement-arrow"
+          aria-label="Thông báo tiếp"
+          onClick={() => cycleAnnouncement(1)}
+        >
+          ›
+        </button>
+      </div>
+
+      <header className="main-header" data-name="MainHeader">
+        <nav className="header-nav" aria-label="Điều hướng chính">
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => handleNavClick('Nam')}
+          >
+            Nam
+          </button>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => handleNavClick('Nữ')}
+          >
+            Nữ
+          </button>
+          <button
+            type="button"
+            className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Phụ Kiện')}
+          >
+            Phụ Kiện
+          </button>
+          <button
+            type="button"
+            className="nav-link"
+            onClick={() => {
+              const footer = document.getElementById('velo-footer');
+              footer?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            Về VELO
+          </button>
+          <button
+            type="button"
+            className="nav-link flash"
+            onClick={() => handleNavClick('FLASH SALE')}
+          >
+            FLASH SALE
+          </button>
+        </nav>
+
+        <Link to="/" className="header-logo">
+          VELO
+        </Link>
+
+        <div className="header-actions">
+          <div className="search-box">
+            <input
+              type="text"
+              className="search-input"
+              placeholder="Tìm kiếm"
+              aria-label="Tìm kiếm phụ kiện"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                if (location.pathname !== '/') {
+                  navigate('/');
+                }
+              }}
+            />
+            <span aria-hidden="true">🔍</span>
+          </div>
+
+          {userPhone ? (
+            <button
+              type="button"
+              className="header-icon-btn"
+              onClick={logoutUser}
+              title="Nhấn để đăng xuất"
+            >
+              👤 {userPhone}
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="header-icon-btn"
+              onClick={() => setIsLoginOpen(true)}
+            >
+              👤 Đăng nhập
+            </button>
+          )}
+
+          <button
+            type="button"
+            className="header-icon-btn header-icon-emoji"
+            aria-label="Mở Stylist AI Tư Vấn"
+            onClick={() => setIsChatOpen(true)}
+          >
+            💬
+          </button>
+
+          <Link to="/cart" className="cart-link" aria-label="Giỏ hàng">
+            <span className="header-icon-emoji">🛍️</span>
+            <span>({totalCartCount})</span>
+          </Link>
+        </div>
+      </header>
+
+      {isLoginOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setIsLoginOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Đăng nhập VELO"
+        >
+          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="track-sheet-head">
+              <h4>Đăng nhập thành viên VELO</h4>
+              <button
+                type="button"
+                className="track-close-btn"
+                onClick={() => setIsLoginOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+            <p className="seo-desc" style={{ textAlign: 'left' }}>
+              Đăng nhập bằng số điện thoại để tích điểm Gen Z Member và theo dõi đơn hàng nhanh chóng.
+            </p>
+            <div className="track-field">
+              <label className="track-label" htmlFor="login-phone">
+                Số điện thoại
+              </label>
+              <input
+                id="login-phone"
+                type="tel"
+                className="track-input"
+                value={phoneInput}
+                onChange={(e) => setPhoneInput(e.target.value)}
+                placeholder="VD: 0903 456 789"
+              />
+            </div>
+            <button
+              type="button"
+              className="btn-primary-black"
+              onClick={() => {
+                if (phoneInput.trim()) loginUser(phoneInput.trim());
+              }}
+            >
+              TIẾP TỤC
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
