@@ -144,6 +144,59 @@ input {
   gap: 16px;
 }
 
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  padding: 4px 6px;
+  color: #000000;
+  line-height: 1;
+}
+
+.mobile-search-bar {
+  display: none;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mobile-search-box {
+  width: 100%;
+}
+
+.mobile-nav-drawer {
+  display: none;
+  flex-direction: column;
+  background: #ffffff;
+  border-bottom: 1px solid var(--color-border);
+  padding: 8px 16px;
+}
+
+.mobile-nav-item {
+  background: none;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 12px 4px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.mobile-nav-item:last-child {
+  border-bottom: none;
+}
+
+.mobile-nav-item.active {
+  font-weight: 700;
+}
+
+.mobile-nav-item.flash {
+  font-weight: 700;
+  color: var(--color-red);
+}
+
 .search-box {
   background: var(--color-media-bg);
   border: 1px solid var(--color-border);
@@ -1373,7 +1426,7 @@ input {
   top: 66px;
   left: 0;
   right: 0;
-  height: 494px;
+  height: calc(100% - 66px);
   background: #ffffff;
   border-radius: 16px;
   padding: 18px 16px 14px;
@@ -1485,7 +1538,7 @@ input {
   top: 66px;
   left: 0;
   right: 0;
-  height: 494px;
+  height: calc(100% - 66px);
   background: rgba(0, 0, 0, 0.35);
   z-index: 5;
 }
@@ -1655,8 +1708,18 @@ input {
     display: none;
   }
 
-  .search-box {
-    width: 160px;
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-nav-drawer {
+    display: flex;
+  }
+
+  .desktop-search {
+    width: 170px;
   }
 
   .hero-content {
@@ -1687,16 +1750,323 @@ input {
     width: 100%;
   }
 
+  .pdp-main-img {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pdp-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+  }
+
+  .pdp-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
   .cart-table-head {
     display: none;
   }
 
   .cart-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+
+  .cart-product-cell {
+    grid-column: 1 / -1;
   }
 
   .footer-cols {
     flex-direction: column;
+  }
+}
+
+@media (max-width: 640px) {
+  .announcement-bar {
+    padding: 0 10px;
+    height: 34px;
+  }
+
+  .announcement-text {
+    font-size: 11px;
+  }
+
+  .main-header {
+    height: 56px;
+    padding: 0 14px;
+  }
+
+  .header-logo {
+    font-size: 20px;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+
+  .desktop-search {
+    display: none;
+  }
+
+  .mobile-search-bar {
+    display: block;
+  }
+
+  .login-label {
+    display: none;
+  }
+
+  .breadcrumb-bar {
+    padding: 10px 14px;
+    height: auto;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .breadcrumb-left {
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .grid-toggle {
+    display: none;
+  }
+
+  .hero-banner {
+    height: auto;
+    min-height: 330px;
+    padding-bottom: 44px;
+  }
+
+  .hero-gradient-overlay {
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.72) 0%, rgba(17, 24, 39, 0.88) 100%);
+  }
+
+  .hero-content {
+    padding: 36px 20px 0;
+    gap: 12px;
+  }
+
+  .hero-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+
+  .hero-title {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .hero-subtitle {
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  .hero-cta {
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+
+  .hero-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .hero-arrow.prev {
+    left: 10px;
+  }
+
+  .hero-arrow.next {
+    right: 10px;
+  }
+
+  .hero-dots {
+    bottom: 14px;
+  }
+
+  .subcategory-strip {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 16px 14px 12px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .subcategory-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .subcategory-card {
+    flex: 0 0 92px;
+    scroll-snap-align: start;
+    gap: 6px;
+  }
+
+  .subcategory-label {
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .filter-sort-bar {
+    padding: 8px 14px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .outline-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .dropdown-panel {
+    right: 14px;
+    top: 48px;
+  }
+
+  .product-media {
+    height: 220px;
+  }
+
+  .quick-add-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+    bottom: 10px;
+  }
+
+  .quick-add-btn.has-promo {
+    bottom: 32px;
+  }
+
+  .promo-strip {
+    height: 22px;
+    font-size: 9px;
+    padding: 0 6px;
+  }
+
+  .product-info {
+    padding: 10px 10px 14px;
+    gap: 6px;
+  }
+
+  .swatch-btn {
+    width: 18px;
+    height: 22px;
+  }
+
+  .product-price {
+    font-size: 14px;
+  }
+
+  .product-title {
+    font-size: 12px;
+  }
+
+  .pagination {
+    padding: 24px 0;
+  }
+
+  .seo-section {
+    padding: 28px 16px;
+    gap: 12px;
+  }
+
+  .seo-title {
+    font-size: 20px;
+  }
+
+  .site-footer {
+    padding: 28px 16px;
+    gap: 20px;
+  }
+
+  .footer-wordmark {
+    font-size: 32px;
+  }
+
+  /* PDP Mobile */
+  .pdp-body {
+    padding: 16px 14px 40px;
+    gap: 20px;
+  }
+
+  .pdp-thumbs {
+    gap: 8px;
+  }
+
+  .pdp-title {
+    font-size: 22px;
+  }
+
+  .pdp-price {
+    font-size: 22px;
+  }
+
+  .pdp-cta-row {
+    gap: 8px;
+  }
+
+  .btn-primary-black,
+  .btn-primary-blue {
+    padding: 14px 10px;
+    font-size: 12px;
+  }
+
+  /* Cart Mobile */
+  .cart-body {
+    padding: 16px 14px 40px;
+    gap: 20px;
+  }
+
+  .cart-row {
+    padding: 12px;
+  }
+
+  .order-summary-card {
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  /* Chatbot Mobile */
+  .chatbot-container {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .chatbot-launcher-card {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .chatbot-launcher-title {
+    font-size: 12px;
+  }
+
+  .chatbot-launcher-pill {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .chatbot-window {
+    width: calc(100vw - 24px);
+    max-width: 380px;
+    height: min(520px, calc(100vh - 88px));
+  }
+
+  .toast-banner {
+    top: auto;
+    bottom: 84px;
+    left: 14px;
+    right: 14px;
+    text-align: center;
   }
 }

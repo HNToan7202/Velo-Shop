@@ -6,6 +6,7 @@ import { useStore } from '../context/StoreContext';
 export const Header: React.FC = () => {
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [phoneInput, setPhoneInput] = useState('0903 456 789');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const {
     totalCartCount,
     searchQuery,
@@ -27,6 +28,7 @@ export const Header: React.FC = () => {
   };
 
   const handleNavClick = (tab: string) => {
+    setMobileMenuOpen(false);
     if (tab === 'FLASH SALE') {
       navigate('/?filter=flash-sale');
     } else if (tab === 'Phụ Kiện') {
@@ -59,6 +61,15 @@ export const Header: React.FC = () => {
       </div>
 
       <header className="main-header" data-name="MainHeader">
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+          onClick={() => setMobileMenuOpen((p) => !p)}
+        >
+          {mobileMenuOpen ? '✕' : '☰'}
+        </button>
+
         <nav className="header-nav" aria-label="Điều hướng chính">
           <button
             type="button"
@@ -100,12 +111,12 @@ export const Header: React.FC = () => {
           </button>
         </nav>
 
-        <Link to="/" className="header-logo">
+        <Link to="/" className="header-logo" onClick={() => setMobileMenuOpen(false)}>
           VELO
         </Link>
 
         <div className="header-actions">
-          <div className="search-box">
+          <div className="search-box desktop-search">
             <input
               type="text"
               className="search-input"
@@ -129,15 +140,18 @@ export const Header: React.FC = () => {
               onClick={logoutUser}
               title="Nhấn để đăng xuất"
             >
-              👤 {userPhone}
+              <span>👤</span>
+              <span className="login-label">{userPhone}</span>
             </button>
           ) : (
             <button
               type="button"
               className="header-icon-btn"
+              aria-label="Đăng nhập"
               onClick={() => setIsLoginOpen(true)}
             >
-              👤 Đăng nhập
+              <span>👤</span>
+              <span className="login-label">Đăng nhập</span>
             </button>
           )}
 
@@ -156,6 +170,69 @@ export const Header: React.FC = () => {
           </Link>
         </div>
       </header>
+
+      <div className="mobile-search-bar">
+        <div className="search-box mobile-search-box">
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Tìm kiếm dây nịt, nón, khăn, đồng hồ..."
+            aria-label="Tìm kiếm phụ kiện"
+            value={searchQuery}
+            onChange={(e) => {
+              setSearchQuery(e.target.value);
+              if (location.pathname !== '/') {
+                navigate('/');
+              }
+            }}
+          />
+          <span aria-hidden="true">🔍</span>
+        </div>
+      </div>
+
+      {mobileMenuOpen && (
+        <nav className="mobile-nav-drawer" aria-label="Menu di động">
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => handleNavClick('Nam')}
+          >
+            Nam
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => handleNavClick('Nữ')}
+          >
+            Nữ
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-item active"
+            onClick={() => handleNavClick('Phụ Kiện')}
+          >
+            Phụ Kiện
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              const footer = document.getElementById('velo-footer');
+              footer?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
+            Về VELO
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-item flash"
+            onClick={() => handleNavClick('FLASH SALE')}
+          >
+            FLASH SALE
+          </button>
+        </nav>
+      )}
 
       {isLoginOpen && (
         <div
