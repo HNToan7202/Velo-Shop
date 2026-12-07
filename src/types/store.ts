@@ -34,6 +34,31 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface OrderRecord {
+  orderId: string;
+  createdAt: string;
+  customerName: string;
+  phone: string;
+  address: string;
+  paymentMethod: string;
+  items: CartItem[];
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  total: number;
+  status: string;
+  eta: string;
+}
+
+export interface ReviewItem {
+  id: string;
+  author: string;
+  rating: number;
+  date: string;
+  variant: string;
+  comment: string;
+}
+
 export interface HeroSlide {
   id: number;
   badge: string;

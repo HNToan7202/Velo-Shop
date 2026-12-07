@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatVND } from '../data/products';
 import { useStore } from '../context/StoreContext';
+import { OrderRecord } from '../types/store';
 
 export const CartPage: React.FC = () => {
   const {
@@ -11,14 +12,22 @@ export const CartPage: React.FC = () => {
     applyPromoCode,
     updateQuantity,
     removeFromCart,
-    clearCart,
+    placeOrder,
+    userPhone,
+    setIsChatOpen,
     showToast,
   } = useStore();
 
   const [promoInput, setPromoInput] = useState(
     promoApplied ? 'GENZ20  (Đã áp dụng -20%)' : '',
   );
-  const [checkoutDone, setCheckoutDone] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [completedOrder, setCompletedOrder] = useState<OrderRecord | null>(null);
+
+  const [customerName, setCustomerName] = useState('Nguyễn Hoàng Toàn');
+  const [phone, setPhone] = useState(userPhone || '0903 456 789');
+  const [address, setAddress] = useState('123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh');
+  const [paymentMethod, setPaymentMethod] = useState('COD (Thanh toán khi nhận hàng)');
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discount = promoApplied ? Math.round(subtotal * 0.2) : 0;
@@ -34,13 +43,32 @@ export const CartPage: React.FC = () => {
     }
   };
 
-  const handleCheckout = () => {
+  const handleOpenCheckout = () => {
     if (cart.length === 0) {
       showToast('Giỏ hàng của bạn đang trống!');
       return;
     }
-    setCheckoutDone(true);
-    clearCart();
+    setCheckoutOpen(true);
+  };
+
+  const handleConfirmOrder = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!customerName.trim() || !phone.trim() || !address.trim()) {
+      showToast('Vui lòng điền đầy đủ thông tin nhận hàng!');
+      return;
+    }
+    const order = placeOrder({
+      customerName: customerName.trim(),
+      phone: phone.trim(),
+      address: address.trim(),
+      paymentMethod,
+      subtotal,
+      discount,
+      shippingFee,
+      total: grandTotal,
+    });
+    setCheckoutOpen(false);
+    setCompletedOrder(order);
   };
 
   return (
@@ -59,7 +87,7 @@ export const CartPage: React.FC = () => {
           <div className="free-ship-banner">
             {freeShipEligible
               ? '🎉 Tuyệt vời! Đơn hàng của bạn đã đủ điều kiện MIỄN PHÍ VẬN CHUYỂN (từ 499K)'
-              : `Mua thêm ${formatVND(499000 - subtotal)} để được MIỄN PHÍ VẬN CHUYỂN (từ 499K)`}
+              : `Mua thêm ${formatVND(Math.max(0, 499000 - subtotal))} để được MIỄN PHÍ VẬN CHUYỂN (từ 499K)`}
           </div>
 
           <div className="cart-table-head">
@@ -71,21 +99,44 @@ export const CartPage: React.FC = () => {
           </div>
 
           {cart.length === 0 ? (
-            <div
-              style={{
-                border: '1px solid #e5e7eb',
-                padding: '40px 24px',
-                textAlign: 'center',
-              }}
-            >
-              <p style={{ margin: '0 0 16px', color: '#475569', fontSize: '14px' }}>
-                {checkoutDone
-                  ? 'Đặt hàng thành công! Cảm ơn bạn đã mua sắm tại VELO.'
-                  : 'Giỏ hàng của bạn đang trống.'}
-              </p>
-              <Link to="/" className="outline-btn">
-                TIẾP TỤC MUA SẮM →
-              </Link>
+            <div className="order-empty-card">
+              {completedOrder ? (
+                <div className="order-success-box">
+                  <p className="order-success-badge">ĐẶT HÀNG THÀNH CÔNG</p>
+                  <h3 className="order-success-title">
+                    Mã đơn hàng: {completedOrder.orderId}
+                  </h3>
+                  <p className="order-success-meta">
+                    Người nhận: <strong>{completedOrder.customerName}</strong> ({completedOrder.phone})
+                    <br />
+                    Địa chỉ: {completedOrder.address}
+                    <br />
+                    Thanh toán: {completedOrder.paymentMethod} • Tổng tiền:{' '}
+                    <strong>{formatVND(completedOrder.total)}</strong>
+                  </p>
+                  <div className="order-success-actions">
+                    <Link to="/" className="btn-primary-black">
+                      TIẾP TỤC MUA SẮM →
+                    </Link>
+                    <button
+                      type="button"
+                      className="outline-btn"
+                      onClick={() => setIsChatOpen(true)}
+                    >
+                      📦 Tra cứu đơn trong Chatbot
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <p style={{ margin: '0 0 16px', color: '#475569', fontSize: '14px' }}>
+                    Giỏ hàng của bạn đang trống.
+                  </p>
+                  <Link to="/" className="outline-btn">
+                    TIẾP TỤC MUA SẮM →
+                  </Link>
+                </>
+              )}
             </div>
           ) : (
             cart.map((item) => (
@@ -203,12 +254,111 @@ export const CartPage: React.FC = () => {
           <button
             type="button"
             className="btn-primary-black"
-            onClick={handleCheckout}
+            onClick={handleOpenCheckout}
           >
             THANH TOÁN NGAY →
           </button>
         </aside>
       </section>
+
+      {checkoutOpen && (
+        <div
+          className="modal-backdrop"
+          onClick={() => setCheckoutOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Thông tin giao hàng và thanh toán"
+        >
+          <form
+            className="modal-card checkout-modal"
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={handleConfirmOrder}
+          >
+            <div className="track-sheet-head">
+              <h4>Thông tin giao hàng &amp; Thanh toán</h4>
+              <button
+                type="button"
+                className="track-close-btn"
+                onClick={() => setCheckoutOpen(false)}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="track-field">
+              <label className="track-label" htmlFor="co-name">
+                Họ và tên người nhận
+              </label>
+              <input
+                id="co-name"
+                type="text"
+                className="track-input"
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="track-field">
+              <label className="track-label" htmlFor="co-phone">
+                Số điện thoại
+              </label>
+              <input
+                id="co-phone"
+                type="tel"
+                className="track-input"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="track-field">
+              <label className="track-label" htmlFor="co-address">
+                Địa chỉ giao hàng
+              </label>
+              <input
+                id="co-address"
+                type="text"
+                className="track-input"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="track-field">
+              <span className="track-label">Phương thức thanh toán</span>
+              <div className="payment-options">
+                {[
+                  'COD (Thanh toán khi nhận hàng)',
+                  'Chuyển khoản VietQR',
+                  'Ví MoMo / VNPay',
+                ].map((method) => (
+                  <label key={method} className="payment-option">
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={paymentMethod === method}
+                      onChange={() => setPaymentMethod(method)}
+                    />
+                    <span>{method}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="summary-total-row" style={{ paddingTop: '10px' }}>
+              <span className="summary-total-label">Thanh toán</span>
+              <span className="summary-total-val">{formatVND(grandTotal)}</span>
+            </div>
+
+            <button type="submit" className="btn-primary-black">
+              XÁC NHẬN ĐẶT HÀNG
+            </button>
+          </form>
+        </div>
+      )}
     </main>
   );
 };

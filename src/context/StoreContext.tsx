@@ -1,5 +1,16 @@
-import React, { createContext, useContext, useState } from 'react';
-import { CartItem, Product } from '../types/store';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { CartItem, OrderRecord, Product } from '../types/store';
+
+interface CheckoutPayload {
+  customerName: string;
+  phone: string;
+  address: string;
+  paymentMethod: string;
+  subtotal: number;
+  discount: number;
+  shippingFee: number;
+  total: number;
+}
 
 interface StoreContextValue {
   cart: CartItem[];
@@ -13,6 +24,10 @@ interface StoreContextValue {
   updateQuantity: (productId: string, colorName: string, size: string, delta: number) => void;
   removeFromCart: (productId: string, colorName: string, size: string) => void;
   clearCart: () => void;
+  orders: OrderRecord[];
+  placeOrder: (payload: CheckoutPayload) => OrderRecord;
+  memberPoints: number;
+  redeemPoints: (points: number) => boolean;
   isChatOpen: boolean;
   setIsChatOpen: (open: boolean) => void;
   isLoginOpen: boolean;
@@ -54,17 +69,112 @@ const INITIAL_CART: CartItem[] = [
   },
 ];
 
+const INITIAL_ORDERS: OrderRecord[] = [
+  {
+    orderId: '#PK-6545',
+    createdAt: '05/12/2026',
+    customerName: 'Nguyễn Hoàng Toàn',
+    phone: '0903 456 789',
+    address: '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh',
+    paymentMethod: 'COD (Thanh toán khi nhận hàng)',
+    items: [INITIAL_CART[0], INITIAL_CART[1]],
+    subtotal: 570000,
+    discount: 114000,
+    shippingFee: 0,
+    total: 456000,
+    status: 'Đang giao hàng (Tài xế đang trên đường đến bạn)',
+    eta: 'Dự kiến giao hôm nay trước 18:00',
+  },
+  {
+    orderId: '#PK-8821',
+    createdAt: '02/12/2026',
+    customerName: 'Nguyễn Hoàng Toàn',
+    phone: '0903 456 789',
+    address: '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh',
+    paymentMethod: 'Chuyển khoản VietQR',
+    items: [
+      {
+        productId: 'dong-ho-chrono-matte-black',
+        name: 'Đồng Hồ Chrono Matte Black',
+        image: '/assets/watch.png',
+        price: 1290000,
+        colorName: 'Matte Black',
+        size: '40mm',
+        quantity: 1,
+      },
+    ],
+    subtotal: 1290000,
+    discount: 258000,
+    shippingFee: 0,
+    total: 1032000,
+    status: 'Đã đóng gói tại kho TP.HCM',
+    eta: 'Dự kiến giao trong 1–2 ngày tới',
+  },
+];
+
+function loadStorage<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [cart, setCart] = useState<CartItem[]>(INITIAL_CART);
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    loadStorage('velo_cart', INITIAL_CART),
+  );
+  const [orders, setOrders] = useState<OrderRecord[]>(() =>
+    loadStorage('velo_orders', INITIAL_ORDERS),
+  );
+  const [memberPoints, setMemberPoints] = useState<number>(() =>
+    loadStorage('velo_points', 350),
+  );
+  const [userPhone, setUserPhone] = useState<string | null>(() =>
+    loadStorage('velo_user_phone', null),
+  );
+
   const [searchQuery, setSearchQuery] = useState('');
   const [promoCode, setPromoCode] = useState('GENZ20');
   const [promoApplied, setPromoApplied] = useState(true);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [userPhone, setUserPhone] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('velo_cart', JSON.stringify(cart));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [cart]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('velo_orders', JSON.stringify(orders));
+    } catch {
+      // ignore
+    }
+  }, [orders]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('velo_points', JSON.stringify(memberPoints));
+    } catch {
+      // ignore
+    }
+  }, [memberPoints]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('velo_user_phone', JSON.stringify(userPhone));
+    } catch {
+      // ignore
+    }
+  }, [userPhone]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -150,6 +260,41 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const clearCart = () => setCart([]);
 
+  const placeOrder = (payload: CheckoutPayload): OrderRecord => {
+    const randomCode = Math.floor(1000 + Math.random() * 9000);
+    const newOrder: OrderRecord = {
+      orderId: `#PK-${randomCode}`,
+      createdAt: new Date().toLocaleDateString('vi-VN'),
+      customerName: payload.customerName,
+      phone: payload.phone,
+      address: payload.address,
+      paymentMethod: payload.paymentMethod,
+      items: [...cart],
+      subtotal: payload.subtotal,
+      discount: payload.discount,
+      shippingFee: payload.shippingFee,
+      total: payload.total,
+      status: 'Đã xác nhận • Đang chuẩn bị hàng tại kho TP.HCM',
+      eta: 'Dự kiến giao trong 1–2 ngày làm việc',
+    };
+    setOrders((prev) => [newOrder, ...prev]);
+    const earned = Math.max(10, Math.floor(payload.total / 10000));
+    setMemberPoints((prev) => prev + earned);
+    setCart([]);
+    showToast(`Đặt hàng thành công (${newOrder.orderId})! +${earned} điểm thưởng`);
+    return newOrder;
+  };
+
+  const redeemPoints = (points: number): boolean => {
+    if (memberPoints < points) {
+      showToast('Bạn chưa đủ điểm tích lũy để đổi ưu đãi này!');
+      return false;
+    }
+    setMemberPoints((prev) => prev - points);
+    showToast(`Đổi thành công ${points} điểm! Mã GENZ20 đã sẵn sàng.`);
+    return true;
+  };
+
   const applyPromoCode = (code: string): boolean => {
     const normalized = code.trim().toUpperCase();
     if (normalized === 'GENZ20') {
@@ -189,6 +334,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         updateQuantity,
         removeFromCart,
         clearCart,
+        orders,
+        placeOrder,
+        memberPoints,
+        redeemPoints,
         isChatOpen,
         setIsChatOpen,
         isLoginOpen,

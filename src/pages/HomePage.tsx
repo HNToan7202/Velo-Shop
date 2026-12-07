@@ -40,6 +40,8 @@ export const HomePage: React.FC = () => {
 
   const currentSlide = HERO_SLIDES[slideIdx];
 
+  const PAGE_SIZE = 8;
+
   const filteredProducts = useMemo(() => {
     let list = [...PRODUCTS];
     if (selectedCategory && selectedCategory !== 'Combo Streetwear') {
@@ -64,6 +66,17 @@ export const HomePage: React.FC = () => {
       list.sort((a, b) => b.rating - a.rating);
     }
     return list;
+  }, [selectedCategory, flashOnly, searchQuery, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
+  const safePage = Math.min(activePage, totalPages);
+  const paginatedProducts = filteredProducts.slice(
+    (safePage - 1) * PAGE_SIZE,
+    safePage * PAGE_SIZE,
+  );
+
+  useEffect(() => {
+    setActivePage(1);
   }, [selectedCategory, flashOnly, searchQuery, sortBy]);
 
   const handleHeroCta = () => {
@@ -295,7 +308,7 @@ export const HomePage: React.FC = () => {
         className={`product-grid ${cols === 2 ? 'cols-2' : ''}`}
         data-name="ProductGrid"
       >
-        {filteredProducts.map((product) => {
+        {paginatedProducts.map((product) => {
           const activeColorIdx = selectedCardColor[product.id] ?? 0;
           const activeColorName =
             product.colors[activeColorIdx]?.name ?? product.colors[0]?.name;
@@ -377,12 +390,17 @@ export const HomePage: React.FC = () => {
         >
           ‹
         </button>
-        {[1, 2, 3].map((page) => (
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
           <button
             key={page}
             type="button"
-            className={`page-btn ${activePage === page ? 'active' : ''}`}
-            onClick={() => setActivePage(page)}
+            className={`page-btn ${safePage === page ? 'active' : ''}`}
+            onClick={() => {
+              setActivePage(page);
+              document
+                .getElementById('product-grid')
+                ?.scrollIntoView({ behavior: 'smooth' });
+            }}
           >
             {page}
           </button>
@@ -391,7 +409,7 @@ export const HomePage: React.FC = () => {
           type="button"
           className="page-btn"
           aria-label="Trang sau"
-          onClick={() => setActivePage((p) => Math.min(3, p + 1))}
+          onClick={() => setActivePage((p) => Math.min(totalPages, p + 1))}
         >
           ›
         </button>

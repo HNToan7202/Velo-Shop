@@ -16,7 +16,6 @@ export const Header: React.FC = () => {
     setIsLoginOpen,
     userPhone,
     loginUser,
-    logoutUser,
   } = useStore();
   const navigate = useNavigate();
   const location = useLocation();
@@ -31,6 +30,8 @@ export const Header: React.FC = () => {
     setMobileMenuOpen(false);
     if (tab === 'FLASH SALE') {
       navigate('/?filter=flash-sale');
+    } else if (tab === 'Về VELO') {
+      navigate('/about');
     } else if (tab === 'Phụ Kiện') {
       navigate('/');
     } else {
@@ -94,11 +95,8 @@ export const Header: React.FC = () => {
           </button>
           <button
             type="button"
-            className="nav-link"
-            onClick={() => {
-              const footer = document.getElementById('velo-footer');
-              footer?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Về VELO')}
           >
             Về VELO
           </button>
@@ -134,15 +132,14 @@ export const Header: React.FC = () => {
           </div>
 
           {userPhone ? (
-            <button
-              type="button"
+            <Link
+              to="/member"
               className="header-icon-btn"
-              onClick={logoutUser}
-              title="Nhấn để đăng xuất"
+              title="Trang thành viên & đơn hàng"
             >
               <span>👤</span>
               <span className="login-label">{userPhone}</span>
-            </button>
+            </Link>
           ) : (
             <button
               type="button"
@@ -216,13 +213,19 @@ export const Header: React.FC = () => {
           <button
             type="button"
             className="mobile-nav-item"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              const footer = document.getElementById('velo-footer');
-              footer?.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={() => handleNavClick('Về VELO')}
           >
             Về VELO
+          </button>
+          <button
+            type="button"
+            className="mobile-nav-item"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              navigate('/member');
+            }}
+          >
+            Thành viên VELO
           </button>
           <button
             type="button"

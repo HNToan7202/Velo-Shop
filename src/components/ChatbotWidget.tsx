@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MOCK_ORDERS } from '../data/products';
+import { MOCK_ORDERS, formatVND } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import { ChatMessage } from '../types/store';
 
@@ -33,7 +33,7 @@ function buildStylistReply(input: string): string {
 }
 
 export const ChatbotWidget: React.FC = () => {
-  const { isChatOpen, setIsChatOpen } = useStore();
+  const { isChatOpen, setIsChatOpen, orders } = useStore();
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = useState('');
   const [showTrackOrder, setShowTrackOrder] = useState(false);
@@ -66,6 +66,16 @@ export const ChatbotWidget: React.FC = () => {
     e.preventDefault();
     const normalized = orderCode.trim().toUpperCase();
     const key = normalized.startsWith('#') ? normalized : `#${normalized}`;
+    const liveOrder = orders.find((o) => o.orderId.toUpperCase() === key);
+    if (liveOrder) {
+      const itemsText = liveOrder.items
+        .map((i) => `${i.name} x${i.quantity}`)
+        .join(', ');
+      setTrackResult(
+        `Đơn ${liveOrder.orderId}: ${liveOrder.status}. ${liveOrder.eta}. Sản phẩm: ${itemsText} (${formatVND(liveOrder.total)}).`,
+      );
+      return;
+    }
     const found = MOCK_ORDERS[key];
     if (found) {
       setTrackResult(
