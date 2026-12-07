@@ -25,9 +25,13 @@ export const HomePage: React.FC = () => {
   const [seoExpanded, setSeoExpanded] = useState(false);
   const [selectedCardColor, setSelectedCardColor] = useState<Record<string, number>>({});
 
+  const activeTab = searchParams.get('tab');
+
   useEffect(() => {
-    if (searchParams.get('filter') === 'flash-sale') {
-      setFlashOnly(true);
+    setFlashOnly(searchParams.get('filter') === 'flash-sale');
+    if (searchParams.get('tab')) {
+      setSelectedCategory(null);
+      document.getElementById('product-grid')?.scrollIntoView({ behavior: 'smooth' });
     }
   }, [searchParams]);
 
@@ -44,6 +48,15 @@ export const HomePage: React.FC = () => {
 
   const filteredProducts = useMemo(() => {
     let list = [...PRODUCTS];
+    if (activeTab === 'non-khan') {
+      list = list.filter((p) =>
+        ['Nón - Băng Đô', 'Khăn Choàng', 'Găng Tay'].includes(p.category),
+      );
+    } else if (activeTab === 'day-nit-dong-ho') {
+      list = list.filter((p) =>
+        ['Thắt Lưng Y2K', 'Đồng Hồ'].includes(p.category),
+      );
+    }
     if (selectedCategory && selectedCategory !== 'Combo Streetwear') {
       list = list.filter((p) => p.category === selectedCategory);
     }
@@ -66,7 +79,7 @@ export const HomePage: React.FC = () => {
       list.sort((a, b) => b.rating - a.rating);
     }
     return list;
-  }, [selectedCategory, flashOnly, searchQuery, sortBy]);
+  }, [activeTab, selectedCategory, flashOnly, searchQuery, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const safePage = Math.min(activePage, totalPages);
@@ -201,11 +214,16 @@ export const HomePage: React.FC = () => {
 
       {/* FilterSortBar */}
       <div className="filter-sort-bar" data-name="FilterSortBar">
-        {(selectedCategory || flashOnly || searchQuery) && (
+        {(activeTab || selectedCategory || flashOnly || searchQuery) && (
           <div className="filter-chip-active">
             <span>
               Đang lọc:{' '}
               {[
+                activeTab === 'non-khan'
+                  ? 'Nón & Khăn'
+                  : activeTab === 'day-nit-dong-ho'
+                    ? 'Dây Nịt & Đồng Hồ'
+                    : null,
                 selectedCategory,
                 flashOnly ? 'Flash Sale' : null,
                 searchQuery ? `"${searchQuery}"` : null,

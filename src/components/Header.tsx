@@ -26,14 +26,20 @@ export const Header: React.FC = () => {
     );
   };
 
+  const activeSearch = new URLSearchParams(location.search);
+  const activeTab = activeSearch.get('tab');
+  const activeFilter = activeSearch.get('filter');
+
   const handleNavClick = (tab: string) => {
     setMobileMenuOpen(false);
     if (tab === 'FLASH SALE') {
       navigate('/?filter=flash-sale');
     } else if (tab === 'Về VELO') {
       navigate('/about');
-    } else if (tab === 'Phụ Kiện') {
-      navigate('/');
+    } else if (tab === 'Nón & Khăn') {
+      navigate('/?tab=non-khan');
+    } else if (tab === 'Dây Nịt & Đồng Hồ') {
+      navigate('/?tab=day-nit-dong-ho');
     } else {
       navigate('/');
     }
@@ -74,24 +80,26 @@ export const Header: React.FC = () => {
         <nav className="header-nav" aria-label="Điều hướng chính">
           <button
             type="button"
-            className="nav-link"
-            onClick={() => handleNavClick('Nam')}
+            className={`nav-link ${
+              location.pathname === '/' && !activeTab && !activeFilter ? 'active' : ''
+            }`}
+            onClick={() => handleNavClick('Tất cả')}
           >
-            Nam
+            Tất cả
           </button>
           <button
             type="button"
-            className="nav-link"
-            onClick={() => handleNavClick('Nữ')}
+            className={`nav-link ${activeTab === 'non-khan' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Nón & Khăn')}
           >
-            Nữ
+            Nón &amp; Khăn
           </button>
           <button
             type="button"
-            className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}
-            onClick={() => handleNavClick('Phụ Kiện')}
+            className={`nav-link ${activeTab === 'day-nit-dong-ho' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Dây Nịt & Đồng Hồ')}
           >
-            Phụ Kiện
+            Dây Nịt &amp; Đồng Hồ
           </button>
           <button
             type="button"
@@ -102,7 +110,7 @@ export const Header: React.FC = () => {
           </button>
           <button
             type="button"
-            className="nav-link flash"
+            className={`nav-link flash ${activeFilter === 'flash-sale' ? 'active' : ''}`}
             onClick={() => handleNavClick('FLASH SALE')}
           >
             FLASH SALE
@@ -191,24 +199,26 @@ export const Header: React.FC = () => {
         <nav className="mobile-nav-drawer" aria-label="Menu di động">
           <button
             type="button"
-            className="mobile-nav-item"
-            onClick={() => handleNavClick('Nam')}
+            className={`mobile-nav-item ${
+              location.pathname === '/' && !activeTab && !activeFilter ? 'active' : ''
+            }`}
+            onClick={() => handleNavClick('Tất cả')}
           >
-            Nam
+            Tất cả phụ kiện
           </button>
           <button
             type="button"
-            className="mobile-nav-item"
-            onClick={() => handleNavClick('Nữ')}
+            className={`mobile-nav-item ${activeTab === 'non-khan' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Nón & Khăn')}
           >
-            Nữ
+            Nón &amp; Khăn
           </button>
           <button
             type="button"
-            className="mobile-nav-item active"
-            onClick={() => handleNavClick('Phụ Kiện')}
+            className={`mobile-nav-item ${activeTab === 'day-nit-dong-ho' ? 'active' : ''}`}
+            onClick={() => handleNavClick('Dây Nịt & Đồng Hồ')}
           >
-            Phụ Kiện
+            Dây Nịt &amp; Đồng Hồ
           </button>
           <button
             type="button"
