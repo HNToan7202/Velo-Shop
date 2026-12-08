@@ -13,6 +13,8 @@ interface CheckoutPayload {
 }
 
 interface StoreContextValue {
+  lang: 'vi' | 'en';
+  toggleLang: () => void;
   cart: CartItem[];
   totalCartCount: number;
   searchQuery: string;
@@ -73,7 +75,7 @@ const INITIAL_ORDERS: OrderRecord[] = [
   {
     orderId: '#PK-6545',
     createdAt: '05/12/2026',
-    customerName: 'Nguyễn Hoàng Toàn',
+    customerName: 'Đinh Thành Trung',
     phone: '0903 456 789',
     address: '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh',
     paymentMethod: 'COD (Thanh toán khi nhận hàng)',
@@ -88,7 +90,7 @@ const INITIAL_ORDERS: OrderRecord[] = [
   {
     orderId: '#PK-8821',
     createdAt: '02/12/2026',
-    customerName: 'Nguyễn Hoàng Toàn',
+    customerName: 'Đinh Thành Trung',
     phone: '0903 456 789',
     address: '123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh',
     paymentMethod: 'Chuyển khoản VietQR',
@@ -124,6 +126,9 @@ function loadStorage<T>(key: string, fallback: T): T {
 const StoreContext = createContext<StoreContextValue | undefined>(undefined);
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [lang, setLang] = useState<'vi' | 'en'>(() =>
+    loadStorage<'vi' | 'en'>('velo_lang', 'vi'),
+  );
   const [cart, setCart] = useState<CartItem[]>(() =>
     loadStorage('velo_cart', INITIAL_CART),
   );
@@ -143,6 +148,18 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('velo_lang', JSON.stringify(lang));
+    } catch {
+      // ignore
+    }
+  }, [lang]);
+
+  const toggleLang = () => {
+    setLang((prev) => (prev === 'vi' ? 'en' : 'vi'));
+  };
 
   useEffect(() => {
     try {
@@ -323,6 +340,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <StoreContext.Provider
       value={{
+        lang,
+        toggleLang,
         cart,
         totalCartCount,
         searchQuery,

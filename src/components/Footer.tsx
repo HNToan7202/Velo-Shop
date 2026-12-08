@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 
 export const Footer: React.FC = () => {
-  const { setIsChatOpen, showToast } = useStore();
+  const { lang, setIsChatOpen, showToast } = useStore();
+  const t = TRANSLATIONS[lang];
   const [email, setEmail] = useState('');
 
   const handleNewsletter = (e: React.FormEvent) => {
@@ -20,68 +22,66 @@ export const Footer: React.FC = () => {
     <footer id="velo-footer" className="site-footer" data-name="RoutineStyleFooter">
       <div className="footer-newsletter">
         <div>
-          <h4 className="footer-heading">ĐĂNG KÝ NHẬN ƯU ĐÃI GEN Z DROP</h4>
-          <p className="footer-subtext">
-            Nhận thông báo Flash Sale 50% và mã giảm giá độc quyền qua Email.
-          </p>
+          <h4 className="footer-heading">{t.footer.newsletterTitle}</h4>
+          <p className="footer-subtext">{t.footer.newsletterSub}</p>
         </div>
         <form className="newsletter-form" onSubmit={handleNewsletter}>
           <input
             type="email"
             className="newsletter-input"
-            placeholder="Nhập email của bạn..."
-            aria-label="Email nhận bản tin"
+            placeholder={t.footer.newsletterPlaceholder}
+            aria-label={t.footer.newsletterPlaceholder}
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
           <button type="submit" className="newsletter-btn">
-            ĐĂNG KÝ
+            {t.footer.newsletterBtn}
           </button>
         </form>
       </div>
 
       <div className="footer-cols">
         <div className="footer-col">
-          <h4 className="footer-heading">VỀ CHÚNG TÔI</h4>
+          <h4 className="footer-heading">{t.footer.aboutHeading}</h4>
           <Link to="/about" className="footer-link">
-            Giới thiệu VELO
+            {t.footer.aboutLink}
           </Link>
           <Link to="/about" className="footer-link">
-            Hệ thống cửa hàng
+            {t.footer.storesLink}
           </Link>
           <Link to="/policy/faq" className="footer-link">
-            Câu hỏi thường gặp
+            {t.footer.faqLink}
           </Link>
           <span className="footer-link">Hotline: 1900 636 888</span>
           <span className="footer-link">Email: cskh@velo.vn</span>
         </div>
 
         <div className="footer-col">
-          <h4 className="footer-heading">CHÍNH SÁCH KHÁCH HÀNG</h4>
+          <h4 className="footer-heading">{t.footer.policiesHeading}</h4>
           <Link to="/policy/bao-hanh" className="footer-link">
-            Chính sách bảo hành
+            {t.footer.warrantyLink}
           </Link>
           <Link to="/policy/doi-tra" className="footer-link">
-            Chính sách đổi trả 30 ngày
+            {t.footer.returnLink}
           </Link>
           <Link to="/member" className="footer-link">
-            Khách hàng thân thiết
+            {t.footer.loyaltyLink}
           </Link>
           <Link to="/policy/faq" className="footer-link">
-            Chính sách vận chuyển
+            {t.footer.shippingLink}
           </Link>
         </div>
 
         <div className="footer-col">
-          <h4 className="footer-heading">HƯỚNG DẪN MUA SẮM</h4>
+          <h4 className="footer-heading">{t.footer.guideHeading}</h4>
           <Link to="/policy/huong-dan-mua" className="footer-link">
-            Hướng dẫn mua Online
+            {t.footer.guideLink}
           </Link>
           <Link to="/member" className="footer-link">
-            Kiểm tra hạng Member
+            {t.footer.memberLink}
           </Link>
           <Link to="/member" className="footer-link">
-            Đổi điểm tích lũy
+            {t.footer.pointsLink}
           </Link>
           <button
             type="button"
@@ -89,12 +89,12 @@ export const Footer: React.FC = () => {
             style={{ background: 'none', border: 'none', padding: 0, textAlign: 'left' }}
             onClick={() => setIsChatOpen(true)}
           >
-            Tư vấn AI Stylist 24/7
+            {t.footer.aiLink}
           </button>
         </div>
 
         <div className="footer-col">
-          <h4 className="footer-heading">KẾT NỐI VỚI VELO</h4>
+          <h4 className="footer-heading">{t.footer.connectHeading}</h4>
           <a href="https://facebook.com" target="_blank" rel="noreferrer" className="footer-link">
             Facebook Official
           </a>

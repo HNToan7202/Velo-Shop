@@ -6,13 +6,15 @@ import {
   SUBCATEGORIES,
   formatVND,
 } from '../data/products';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
 
 export const HomePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { searchQuery, setSearchQuery, addToCart } = useStore();
+  const { lang, searchQuery, setSearchQuery } = useStore();
+  const t = TRANSLATIONS[lang];
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [cols, setCols] = useState<4 | 2>(4);
@@ -43,6 +45,7 @@ export const HomePage: React.FC = () => {
   }, []);
 
   const currentSlide = HERO_SLIDES[slideIdx];
+  const currentHeroText = t.hero[slideIdx] || t.hero[0];
 
   const PAGE_SIZE = 8;
 
@@ -107,15 +110,15 @@ export const HomePage: React.FC = () => {
       <div className="breadcrumb-bar" data-name="BreadcrumbBar">
         <div className="breadcrumb-left">
           <span className="breadcrumb-count">
-            {selectedCategory || flashOnly || searchQuery
-              ? `${filteredProducts.length} Sản phẩm`
-              : '71 Sản phẩm'}
+            {selectedCategory || flashOnly || searchQuery || activeTab
+              ? `${filteredProducts.length} ${t.home.productsCountSuffix}`
+              : t.home.productsCountDefault}
           </span>
           <span className="breadcrumb-trail">
             <Link to="/" onClick={() => setSelectedCategory(null)}>
-              Trang chủ
+              {t.home.home}
             </Link>{' '}
-            &nbsp;&gt;&nbsp; Phụ Kiện
+            &nbsp;&gt;&nbsp; {t.home.accessories}
           </span>
         </div>
         <div className="grid-toggle">
@@ -124,14 +127,14 @@ export const HomePage: React.FC = () => {
             className={`grid-toggle-btn ${cols === 4 ? 'active' : ''}`}
             onClick={() => setCols(4)}
           >
-            ⊞ 4 cột
+            {t.home.cols4}
           </button>
           <button
             type="button"
             className={`grid-toggle-btn ${cols === 2 ? 'active' : ''}`}
             onClick={() => setCols(2)}
           >
-            ⊟ 2 cột
+            {t.home.cols2}
           </button>
         </div>
       </div>
@@ -139,20 +142,20 @@ export const HomePage: React.FC = () => {
       {/* HeroCarouselBanner */}
       <section className="hero-banner" data-name="HeroCarouselBanner">
         <div className="hero-image-wrap">
-          <img src={currentSlide.image} alt={currentSlide.titleLine1} />
+          <img src={currentSlide.image} alt={currentHeroText.titleLine1} />
         </div>
         <div className="hero-gradient-overlay" />
 
         <div className="hero-content">
-          <span className="hero-badge">{currentSlide.badge}</span>
+          <span className="hero-badge">{currentHeroText.badge}</span>
           <h1 className="hero-title">
-            {currentSlide.titleLine1}
+            {currentHeroText.titleLine1}
             <br />
-            {currentSlide.titleLine2}
+            {currentHeroText.titleLine2}
           </h1>
-          <p className="hero-subtitle">{currentSlide.subtitle}</p>
+          <p className="hero-subtitle">{currentHeroText.subtitle}</p>
           <button type="button" className="hero-cta" onClick={handleHeroCta}>
-            {currentSlide.ctaText}
+            {currentHeroText.ctaText}
           </button>
         </div>
 
@@ -204,9 +207,11 @@ export const HomePage: React.FC = () => {
               }
             >
               <div className="subcategory-img-box">
-                <img src={cat.image} alt={cat.name} />
+                <img src={cat.image} alt={t.subcategories[cat.name] || cat.name} />
               </div>
-              <span className="subcategory-label">{cat.name}</span>
+              <span className="subcategory-label">
+                {t.subcategories[cat.name] || cat.name}
+              </span>
             </button>
           );
         })}
@@ -254,7 +259,7 @@ export const HomePage: React.FC = () => {
             setShowFilterMenu(false);
           }}
         >
-          ⇅ &nbsp;Sắp xếp theo
+          ⇅ &nbsp;{t.home.sortBy}
         </button>
         <button
           type="button"
@@ -264,16 +269,16 @@ export const HomePage: React.FC = () => {
             setShowSortMenu(false);
           }}
         >
-          ▽ &nbsp;Bộ lọc
+          ▽ &nbsp;{t.home.filter}
         </button>
 
         {showSortMenu && (
           <div className="dropdown-panel" role="menu">
             {[
-              { id: 'featured', label: 'Nổi bật nhất' },
-              { id: 'price-asc', label: 'Giá: Thấp đến Cao' },
-              { id: 'price-desc', label: 'Giá: Cao đến Thấp' },
-              { id: 'rating', label: 'Đánh giá cao nhất' },
+              { id: 'featured', label: t.home.sortOptions.featured },
+              { id: 'price-asc', label: t.home.sortOptions['price-asc'] },
+              { id: 'price-desc', label: t.home.sortOptions['price-desc'] },
+              { id: 'rating', label: t.home.sortOptions.rating },
             ].map((opt) => (
               <button
                 key={opt.id}
@@ -300,7 +305,7 @@ export const HomePage: React.FC = () => {
                 setShowFilterMenu(false);
               }}
             >
-              {flashOnly ? '✓ ' : ''}Chỉ hiện FLASH SALE
+              {flashOnly ? '✓ ' : ''}{t.home.onlyFlashSale}
             </button>
             {SUBCATEGORIES.slice(0, 5).map((c) => (
               <button
@@ -313,7 +318,7 @@ export const HomePage: React.FC = () => {
                 }}
               >
                 {selectedCategory === c.name ? '✓ ' : ''}
-                {c.name}
+                {t.subcategories[c.name] || c.name}
               </button>
             ))}
           </div>
@@ -328,8 +333,6 @@ export const HomePage: React.FC = () => {
       >
         {paginatedProducts.map((product) => {
           const activeColorIdx = selectedCardColor[product.id] ?? 0;
-          const activeColorName =
-            product.colors[activeColorIdx]?.name ?? product.colors[0]?.name;
 
           return (
             <article key={product.id} className="product-card">
@@ -337,14 +340,6 @@ export const HomePage: React.FC = () => {
                 <Link to={`/product/${product.id}`}>
                   <img src={product.image} alt={product.name} />
                 </Link>
-                <button
-                  type="button"
-                  className={`quick-add-btn ${product.isFlashSale ? 'has-promo' : ''}`}
-                  aria-label={`Thêm nhanh ${product.name}`}
-                  onClick={() => addToCart(product, activeColorName, product.sizes[0], 1)}
-                >
-                  +
-                </button>
                 {product.isFlashSale && product.promoText && (
                   <div className="promo-strip">{product.promoText}</div>
                 )}
@@ -435,21 +430,16 @@ export const HomePage: React.FC = () => {
 
       {/* CategorySEODescription */}
       <section className="seo-section" data-name="CategorySEODescription">
-        <h2 className="seo-title">Phụ Kiện Thời Trang Gen Z</h2>
+        <h2 className="seo-title">{t.home.seoTitle}</h2>
         <p className="seo-desc">
-          Khám phá bộ sưu tập phụ kiện streetwear trẻ trung dành cho độ tuổi 18–25:
-          Dây nịt Y2K khóa kim loại, Nón lưỡi trai washed cá tính, Khăn choàng len
-          caro, Đồng hồ thể thao matte black và Găng tay tech-knit
-          {seoExpanded
-            ? '. Tất cả sản phẩm tại VELO được tuyển chọn kỹ về chất liệu, form dáng chuẩn streetwear và hỗ trợ đổi trả miễn phí trong 30 ngày cùng ưu đãi Freeship cho đơn từ 499K.'
-            : '...'}
+          {seoExpanded ? t.home.seoFull : t.home.seoShort}
         </p>
         <button
           type="button"
           className="seo-more-btn"
           onClick={() => setSeoExpanded((p) => !p)}
         >
-          {seoExpanded ? 'Thu gọn' : 'Xem thêm'}
+          {seoExpanded ? t.home.showLess : t.home.readMore}
         </button>
       </section>
     </main>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ANNOUNCEMENTS } from '../data/products';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 
 export const Header: React.FC = () => {
@@ -8,6 +9,8 @@ export const Header: React.FC = () => {
   const [phoneInput, setPhoneInput] = useState('0903 456 789');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const {
+    lang,
+    toggleLang,
     totalCartCount,
     searchQuery,
     setSearchQuery,
@@ -17,12 +20,13 @@ export const Header: React.FC = () => {
     userPhone,
     loginUser,
   } = useStore();
+  const t = TRANSLATIONS[lang];
   const navigate = useNavigate();
   const location = useLocation();
 
   const cycleAnnouncement = (dir: number) => {
     setAnnouncementIdx(
-      (prev) => (prev + dir + ANNOUNCEMENTS.length) % ANNOUNCEMENTS.length,
+      (prev) => (prev + dir + t.announcements.length) % t.announcements.length,
     );
   };
 
@@ -56,7 +60,9 @@ export const Header: React.FC = () => {
         >
           ‹
         </button>
-        <p className="announcement-text">{ANNOUNCEMENTS[announcementIdx]}</p>
+        <p className="announcement-text">
+          {t.announcements[announcementIdx % t.announcements.length] || ANNOUNCEMENTS[0]}
+        </p>
         <button
           type="button"
           className="announcement-arrow"
@@ -85,35 +91,35 @@ export const Header: React.FC = () => {
             }`}
             onClick={() => handleNavClick('Tất cả')}
           >
-            Tất cả
+            {t.nav.all}
           </button>
           <button
             type="button"
             className={`nav-link ${activeTab === 'non-khan' ? 'active' : ''}`}
             onClick={() => handleNavClick('Nón & Khăn')}
           >
-            Nón &amp; Khăn
+            {t.nav.hatsScarves}
           </button>
           <button
             type="button"
             className={`nav-link ${activeTab === 'day-nit-dong-ho' ? 'active' : ''}`}
             onClick={() => handleNavClick('Dây Nịt & Đồng Hồ')}
           >
-            Dây Nịt &amp; Đồng Hồ
+            {t.nav.beltsWatches}
           </button>
           <button
             type="button"
             className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}
             onClick={() => handleNavClick('Về VELO')}
           >
-            Về VELO
+            {t.nav.about}
           </button>
           <button
             type="button"
             className={`nav-link flash ${activeFilter === 'flash-sale' ? 'active' : ''}`}
             onClick={() => handleNavClick('FLASH SALE')}
           >
-            FLASH SALE
+            {t.nav.flashSale}
           </button>
         </nav>
 
@@ -126,8 +132,8 @@ export const Header: React.FC = () => {
             <input
               type="text"
               className="search-input"
-              placeholder="Tìm kiếm"
-              aria-label="Tìm kiếm phụ kiện"
+              placeholder={t.header.searchPlaceholder}
+              aria-label={t.header.searchPlaceholder}
               value={searchQuery}
               onChange={(e) => {
                 setSearchQuery(e.target.value);
@@ -152,11 +158,11 @@ export const Header: React.FC = () => {
             <button
               type="button"
               className="header-icon-btn"
-              aria-label="Đăng nhập"
+              aria-label={t.header.login}
               onClick={() => setIsLoginOpen(true)}
             >
               <span>👤</span>
-              <span className="login-label">Đăng nhập</span>
+              <span className="login-label">{t.header.login}</span>
             </button>
           )}
 
@@ -173,6 +179,16 @@ export const Header: React.FC = () => {
             <span className="header-icon-emoji">🛍️</span>
             <span>({totalCartCount})</span>
           </Link>
+
+          <button
+            type="button"
+            className="lang-toggle-btn"
+            onClick={toggleLang}
+            aria-label="Chuyển đổi ngôn ngữ Tiếng Việt / English"
+            title={lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+          >
+            {lang === 'vi' ? 'EN' : 'VI'}
+          </button>
         </div>
       </header>
 
@@ -181,8 +197,8 @@ export const Header: React.FC = () => {
           <input
             type="text"
             className="search-input"
-            placeholder="Tìm kiếm dây nịt, nón, khăn, đồng hồ..."
-            aria-label="Tìm kiếm phụ kiện"
+            placeholder={t.header.mobileSearchPlaceholder}
+            aria-label={t.header.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => {
               setSearchQuery(e.target.value);
@@ -204,28 +220,28 @@ export const Header: React.FC = () => {
             }`}
             onClick={() => handleNavClick('Tất cả')}
           >
-            Tất cả phụ kiện
+            {t.nav.allMobile}
           </button>
           <button
             type="button"
             className={`mobile-nav-item ${activeTab === 'non-khan' ? 'active' : ''}`}
             onClick={() => handleNavClick('Nón & Khăn')}
           >
-            Nón &amp; Khăn
+            {t.nav.hatsScarves}
           </button>
           <button
             type="button"
             className={`mobile-nav-item ${activeTab === 'day-nit-dong-ho' ? 'active' : ''}`}
             onClick={() => handleNavClick('Dây Nịt & Đồng Hồ')}
           >
-            Dây Nịt &amp; Đồng Hồ
+            {t.nav.beltsWatches}
           </button>
           <button
             type="button"
             className="mobile-nav-item"
             onClick={() => handleNavClick('Về VELO')}
           >
-            Về VELO
+            {t.nav.about}
           </button>
           <button
             type="button"
@@ -235,14 +251,14 @@ export const Header: React.FC = () => {
               navigate('/member');
             }}
           >
-            Thành viên VELO
+            {t.nav.member}
           </button>
           <button
             type="button"
             className="mobile-nav-item flash"
             onClick={() => handleNavClick('FLASH SALE')}
           >
-            FLASH SALE
+            {t.nav.flashSale}
           </button>
         </nav>
       )}
@@ -253,11 +269,11 @@ export const Header: React.FC = () => {
           onClick={() => setIsLoginOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Đăng nhập VELO"
+          aria-label={t.header.loginTitle}
         >
           <div className="modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="track-sheet-head">
-              <h4>Đăng nhập thành viên VELO</h4>
+              <h4>{t.header.loginTitle}</h4>
               <button
                 type="button"
                 className="track-close-btn"
@@ -267,11 +283,11 @@ export const Header: React.FC = () => {
               </button>
             </div>
             <p className="seo-desc" style={{ textAlign: 'left' }}>
-              Đăng nhập bằng số điện thoại để tích điểm Gen Z Member và theo dõi đơn hàng nhanh chóng.
+              {t.header.loginDesc}
             </p>
             <div className="track-field">
               <label className="track-label" htmlFor="login-phone">
-                Số điện thoại
+                {t.header.phoneLabel}
               </label>
               <input
                 id="login-phone"
@@ -289,7 +305,7 @@ export const Header: React.FC = () => {
                 if (phoneInput.trim()) loginUser(phoneInput.trim());
               }}
             >
-              TIẾP TỤC
+              {t.header.continueBtn}
             </button>
           </div>
         </div>

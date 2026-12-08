@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MOCK_ORDERS, formatVND } from '../data/products';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ChatMessage } from '../types/store';
 
@@ -33,7 +34,8 @@ function buildStylistReply(input: string): string {
 }
 
 export const ChatbotWidget: React.FC = () => {
-  const { isChatOpen, setIsChatOpen, orders } = useStore();
+  const { lang, isChatOpen, setIsChatOpen, orders } = useStore();
+  const t = TRANSLATIONS[lang];
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
   const [inputText, setInputText] = useState('');
   const [showTrackOrder, setShowTrackOrder] = useState(false);
@@ -101,8 +103,8 @@ export const ChatbotWidget: React.FC = () => {
               if (e.key === 'Enter' || e.key === ' ') setIsChatOpen(true);
             }}
           >
-            <p className="chatbot-launcher-title">AI Tư Vấn Phụ Kiện</p>
-            <span className="chatbot-launcher-pill">Hỏi đáp nhanh</span>
+            <p className="chatbot-launcher-title">{t.chat.launcherTitle}</p>
+            <span className="chatbot-launcher-pill">{t.chat.launcherPill}</span>
           </div>
           <div className="chatbot-fab-wrap">
             <button
@@ -121,7 +123,7 @@ export const ChatbotWidget: React.FC = () => {
           <div className="chatbot-header">
             <div className="chatbot-header-left">
               <div className="chatbot-avatar">VELO</div>
-              <h3 className="chatbot-header-title">Stylist AI Tư Vấn</h3>
+              <h3 className="chatbot-header-title">{t.chat.headerTitle}</h3>
             </div>
             <button
               type="button"
@@ -191,7 +193,7 @@ export const ChatbotWidget: React.FC = () => {
                     setShowTrackOrder(true);
                   }}
                 >
-                  📦 Tra cứu đơn hàng
+                  {t.chat.trackOrderBtn}
                 </button>
               </div>
             </div>

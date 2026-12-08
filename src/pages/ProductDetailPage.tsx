@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { PRODUCTS, formatVND } from '../data/products';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ReviewItem } from '../types/store';
 
@@ -34,7 +35,8 @@ const DEFAULT_REVIEWS: ReviewItem[] = [
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { addToCart, showToast } = useStore();
+  const { lang, addToCart, showToast } = useStore();
+  const t = TRANSLATIONS[lang];
 
   const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
 
@@ -98,8 +100,8 @@ export const ProductDetailPage: React.FC = () => {
       <div className="breadcrumb-bar">
         <div className="breadcrumb-left">
           <span className="breadcrumb-trail">
-            <Link to="/">Trang chủ</Link> &nbsp;&gt;&nbsp;{' '}
-            <Link to="/">Phụ Kiện</Link> &nbsp;&gt;&nbsp; {shortTitle}
+            <Link to="/">{t.home.home}</Link> &nbsp;&gt;&nbsp;{' '}
+            <Link to="/">{t.home.accessories}</Link> &nbsp;&gt;&nbsp; {shortTitle}
           </span>
         </div>
       </div>
@@ -201,7 +203,9 @@ export const ProductDetailPage: React.FC = () => {
                   +
                 </button>
               </div>
-              <span className="stock-text">Còn {product.stock} sản phẩm</span>
+              <span className="stock-text">
+                {t.pdp.inStockPrefix} {product.stock} {t.pdp.inStockSuffix}
+              </span>
             </div>
 
             <div className="pdp-cta-row">
@@ -212,7 +216,7 @@ export const ProductDetailPage: React.FC = () => {
                   addToCart(product, activeColor.name, activeSize, quantity)
                 }
               >
-                THÊM VÀO GIỎ HÀNG
+                {t.pdp.addToCart}
               </button>
               <button
                 type="button"
@@ -222,13 +226,13 @@ export const ProductDetailPage: React.FC = () => {
                   navigate('/cart');
                 }}
               >
-                MUA NGAY
+                {t.pdp.buyNow}
               </button>
             </div>
           </div>
 
           <div className="pdp-desc-box">
-            <h3>MÔ TẢ SẢN PHẨM</h3>
+            <h3>{t.pdp.descHeading}</h3>
             <ul>
               {product.description.map((line) => (
                 <li key={line}>{line}</li>
@@ -242,7 +246,7 @@ export const ProductDetailPage: React.FC = () => {
               className="pdp-accordion-btn"
               onClick={() => setOpenCare((p) => !p)}
             >
-              <span>CHẤT LIỆU &amp; HƯỚNG DẪN BẢO QUẢN</span>
+              <span>{t.pdp.careHeading}</span>
               <span>{openCare ? '−' : '+'}</span>
             </button>
             {openCare && (
@@ -262,15 +266,11 @@ export const ProductDetailPage: React.FC = () => {
               className="pdp-accordion-btn"
               onClick={() => setOpenReturn((p) => !p)}
             >
-              <span>CHÍNH SÁCH ĐỔI TRẢ 30 NGÀY</span>
+              <span>{t.pdp.returnHeading}</span>
               <span>{openReturn ? '−' : '+'}</span>
             </button>
             {openReturn && (
-              <div className="pdp-accordion-body">
-                • Hỗ trợ đổi size, đổi mẫu hoặc hoàn tiền trong 30 ngày nếu sản phẩm
-                còn nguyên tem mác và chưa qua sử dụng. Miễn phí thu hồi tận nơi
-                với lỗi từ nhà sản xuất.
-              </div>
+              <div className="pdp-accordion-body">{t.pdp.returnBody}</div>
             )}
           </div>
         </div>
@@ -280,7 +280,7 @@ export const ProductDetailPage: React.FC = () => {
       <section className="pdp-extra-section">
         <div className="pdp-reviews-grid">
           <div>
-            <h2 className="section-heading">ĐÁNH GIÁ KHÁCH HÀNG</h2>
+            <h2 className="section-heading">{t.pdp.reviewsHeading}</h2>
             <p className="reviews-summary-line">
               <strong>{product.rating.toFixed(1)}/5</strong> ★★★★★ • Dựa trên{' '}
               {product.reviewCount + reviews.length - DEFAULT_REVIEWS.length} lượt mua thực tế
@@ -306,7 +306,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           <form className="review-form-card" onSubmit={handleReviewSubmit}>
-            <h3>VIẾT ĐÁNH GIÁ CỦA BẠN</h3>
+            <h3>{t.pdp.writeReview}</h3>
             <div className="track-field">
               <label className="track-label" htmlFor="rev-author">
                 Tên của bạn
@@ -361,7 +361,7 @@ export const ProductDetailPage: React.FC = () => {
       {/* Related Products */}
       <section className="pdp-extra-section">
         <h2 className="section-heading" style={{ marginBottom: '20px' }}>
-          SẢN PHẨM LIÊN QUAN
+          {t.pdp.relatedHeading}
         </h2>
         <div className="product-grid">
           {relatedProducts.map((rel) => (
@@ -370,14 +370,6 @@ export const ProductDetailPage: React.FC = () => {
                 <Link to={`/product/${rel.id}`}>
                   <img src={rel.image} alt={rel.name} />
                 </Link>
-                <button
-                  type="button"
-                  className={`quick-add-btn ${rel.isFlashSale ? 'has-promo' : ''}`}
-                  aria-label={`Thêm nhanh ${rel.name}`}
-                  onClick={() => addToCart(rel, rel.colors[0]?.name, rel.sizes[0], 1)}
-                >
-                  +
-                </button>
                 {rel.isFlashSale && rel.promoText && (
                   <div className="promo-strip">{rel.promoText}</div>
                 )}

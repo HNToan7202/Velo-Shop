@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatVND } from '../data/products';
+import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { OrderRecord } from '../types/store';
 
 export const CartPage: React.FC = () => {
   const {
+    lang,
     cart,
     totalCartCount,
     promoApplied,
@@ -17,6 +19,7 @@ export const CartPage: React.FC = () => {
     setIsChatOpen,
     showToast,
   } = useStore();
+  const t = TRANSLATIONS[lang];
 
   const [promoInput, setPromoInput] = useState(
     promoApplied ? 'GENZ20  (Đã áp dụng -20%)' : '',
@@ -24,7 +27,7 @@ export const CartPage: React.FC = () => {
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<OrderRecord | null>(null);
 
-  const [customerName, setCustomerName] = useState('Nguyễn Hoàng Toàn');
+  const [customerName, setCustomerName] = useState('Đinh Thành Trung');
   const [phone, setPhone] = useState(userPhone || '0903 456 789');
   const [address, setAddress] = useState('123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh');
   const [paymentMethod, setPaymentMethod] = useState('COD (Thanh toán khi nhận hàng)');
@@ -76,8 +79,8 @@ export const CartPage: React.FC = () => {
       <div className="breadcrumb-bar">
         <div className="breadcrumb-left">
           <span className="breadcrumb-trail">
-            <Link to="/">Trang chủ</Link> &nbsp;&gt;&nbsp; Giỏ hàng của bạn (
-            {totalCartCount} sản phẩm)
+            <Link to="/">{t.home.home}</Link> &nbsp;&gt;&nbsp; {t.cart.breadcrumbCart} (
+            {totalCartCount} {t.cart.itemsUnit})
           </span>
         </div>
       </div>
@@ -86,15 +89,15 @@ export const CartPage: React.FC = () => {
         <div className="cart-items-col" data-name="CartItemsColumn">
           <div className="free-ship-banner">
             {freeShipEligible
-              ? '🎉 Tuyệt vời! Đơn hàng của bạn đã đủ điều kiện MIỄN PHÍ VẬN CHUYỂN (từ 499K)'
-              : `Mua thêm ${formatVND(Math.max(0, 499000 - subtotal))} để được MIỄN PHÍ VẬN CHUYỂN (từ 499K)`}
+              ? t.cart.freeShipOk
+              : `${t.cart.freeShipMorePrefix} ${formatVND(Math.max(0, 499000 - subtotal))} ${t.cart.freeShipMoreSuffix}`}
           </div>
 
           <div className="cart-table-head">
-            <span>SẢN PHẨM</span>
-            <span>ĐƠN GIÁ</span>
-            <span>SỐ LƯỢNG</span>
-            <span>TẠM TÍNH</span>
+            <span>{t.cart.colProduct}</span>
+            <span>{t.cart.colPrice}</span>
+            <span>{t.cart.colQty}</span>
+            <span>{t.cart.colSubtotal}</span>
             <span />
           </div>
 
@@ -206,7 +209,7 @@ export const CartPage: React.FC = () => {
         </div>
 
         <aside className="order-summary-card" data-name="OrderSummaryCard">
-          <h2 className="summary-title">TÓM TẮT ĐƠN HÀNG</h2>
+          <h2 className="summary-title">{t.cart.summaryTitle}</h2>
 
           <div className="promo-row">
             <input
@@ -214,40 +217,40 @@ export const CartPage: React.FC = () => {
               className="promo-input"
               value={promoInput}
               onChange={(e) => setPromoInput(e.target.value)}
-              placeholder="Nhập mã giảm giá (VD: GENZ20)"
+              placeholder={t.cart.promoPlaceholder}
             />
             <button
               type="button"
               className="promo-apply-btn"
               onClick={handleApplyPromo}
             >
-              Áp dụng
+              {t.cart.apply}
             </button>
           </div>
 
           <div className="summary-line">
             <span className="summary-line-label">
-              Tạm tính ({totalCartCount} sản phẩm)
+              {t.cart.subtotal} ({totalCartCount} {t.cart.itemsUnit})
             </span>
             <span className="summary-line-val">{formatVND(subtotal)}</span>
           </div>
 
           <div className="summary-line">
-            <span className="summary-line-label">Giảm giá mã GENZ20</span>
+            <span className="summary-line-label">{t.cart.discount}</span>
             <span className="summary-line-val discount">
               {discount > 0 ? `-${formatVND(discount)}` : '0 đ'}
             </span>
           </div>
 
           <div className="summary-line">
-            <span className="summary-line-label">Phí vận chuyển</span>
+            <span className="summary-line-label">{t.cart.shipping}</span>
             <span className="summary-line-val free">
-              {shippingFee === 0 ? 'Miễn phí' : formatVND(shippingFee)}
+              {shippingFee === 0 ? t.cart.free : formatVND(shippingFee)}
             </span>
           </div>
 
           <div className="summary-total-row">
-            <span className="summary-total-label">TỔNG CỘNG</span>
+            <span className="summary-total-label">{t.cart.total}</span>
             <span className="summary-total-val">{formatVND(grandTotal)}</span>
           </div>
 
@@ -256,7 +259,7 @@ export const CartPage: React.FC = () => {
             className="btn-primary-black"
             onClick={handleOpenCheckout}
           >
-            THANH TOÁN NGAY →
+            {t.cart.checkoutBtn}
           </button>
         </aside>
       </section>
