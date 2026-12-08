@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatVND } from '../data/products';
-import { TRANSLATIONS } from '../data/i18n';
+import { PRODUCTS, formatVND } from '../data/products';
+import { TRANSLATIONS, localizeProduct } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { OrderRecord } from '../types/store';
 
@@ -142,14 +142,20 @@ export const CartPage: React.FC = () => {
               )}
             </div>
           ) : (
-            cart.map((item) => (
+            cart.map((item) => {
+              const matched = PRODUCTS.find((p) => p.id === item.productId);
+              const localized = matched ? localizeProduct(matched, lang) : null;
+              const displayName = localized
+                ? localized.name.replace(/\.(Freesize|40mm|38mm)$/, '')
+                : item.name;
+              return (
               <div
                 key={`${item.productId}-${item.colorName}-${item.size}`}
                 className="cart-row"
               >
                 <div className="cart-product-cell">
                   <Link to={`/product/${item.productId}`} className="cart-thumb">
-                    <img src={item.image} alt={item.name} />
+                    <img src={item.image} alt={displayName} />
                   </Link>
                   <div>
                     <Link
@@ -157,10 +163,10 @@ export const CartPage: React.FC = () => {
                       className="cart-item-title"
                       style={{ display: 'block' }}
                     >
-                      {item.name}
+                      {displayName}
                     </Link>
                     <p className="cart-item-variant">
-                      Màu: {item.colorName} • {item.size}
+                      {t.pdp.colorLabel} {item.colorName} • {item.size}
                     </p>
                   </div>
                 </div>
@@ -204,7 +210,8 @@ export const CartPage: React.FC = () => {
                   🗑️
                 </button>
               </div>
-            ))
+            );
+            })
           )}
         </div>
 

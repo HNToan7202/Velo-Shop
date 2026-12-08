@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { PRODUCTS, formatVND } from '../data/products';
-import { TRANSLATIONS } from '../data/i18n';
+import { TRANSLATIONS, localizeProduct } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ReviewItem } from '../types/store';
 
@@ -38,7 +38,8 @@ export const ProductDetailPage: React.FC = () => {
   const { lang, addToCart, showToast } = useStore();
   const t = TRANSLATIONS[lang];
 
-  const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+  const rawProduct = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+  const product = localizeProduct(rawProduct, lang);
 
   const [selectedImgIdx, setSelectedImgIdx] = useState(0);
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
@@ -67,8 +68,10 @@ export const ProductDetailPage: React.FC = () => {
     const others = PRODUCTS.filter(
       (p) => p.id !== product.id && p.category !== product.category,
     );
-    return [...sameCat, ...others].slice(0, 4);
-  }, [product.id, product.category]);
+    return [...sameCat, ...others]
+      .slice(0, 4)
+      .map((p) => localizeProduct(p, lang));
+  }, [lang, product.id, product.category]);
 
   const activeColor = product.colors[selectedColorIdx] || product.colors[0];
   const activeSize = product.sizes[selectedSizeIdx] || product.sizes[0];
@@ -133,7 +136,8 @@ export const ProductDetailPage: React.FC = () => {
             {product.isFlashSale && <span className="flash-badge">FLASH SALE</span>}
             <span className="pdp-sku-rating">
               SKU: {product.sku} &nbsp;•&nbsp; ★★★★★ {product.rating.toFixed(1)} (
-              {product.reviewCount + reviews.length - DEFAULT_REVIEWS.length} đánh giá)
+              {product.reviewCount + reviews.length - DEFAULT_REVIEWS.length}{' '}
+              {t.pdp.reviewsWord})
             </span>
           </div>
 
@@ -152,7 +156,9 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           <div className="pdp-section-group">
-            <p className="pdp-label">Màu sắc: {activeColor.name}</p>
+            <p className="pdp-label">
+              {t.pdp.colorLabel} {activeColor.name}
+            </p>
             <div className="pdp-swatches">
               {product.colors.map((c, idx) => (
                 <button
@@ -168,7 +174,7 @@ export const ProductDetailPage: React.FC = () => {
           </div>
 
           <div className="pdp-section-group">
-            <p className="pdp-label">Kích thước:</p>
+            <p className="pdp-label">{t.pdp.sizeLabel}</p>
             <div className="pdp-sizes">
               {product.sizes.map((size, idx) => (
                 <button
@@ -185,7 +191,7 @@ export const ProductDetailPage: React.FC = () => {
 
           <div className="pdp-section-group">
             <div className="qty-row">
-              <span className="pdp-label">Số lượng:</span>
+              <span className="pdp-label">{t.pdp.qtyLabel}</span>
               <div className="qty-stepper">
                 <button
                   type="button"

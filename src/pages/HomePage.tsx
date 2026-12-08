@@ -6,7 +6,7 @@ import {
   SUBCATEGORIES,
   formatVND,
 } from '../data/products';
-import { TRANSLATIONS } from '../data/i18n';
+import { TRANSLATIONS, localizeProduct } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
@@ -50,7 +50,7 @@ export const HomePage: React.FC = () => {
   const PAGE_SIZE = 8;
 
   const filteredProducts = useMemo(() => {
-    let list = [...PRODUCTS];
+    let list = PRODUCTS.map((p) => localizeProduct(p, lang));
     if (activeTab === 'non-khan') {
       list = list.filter((p) =>
         ['Nón - Băng Đô', 'Khăn Choàng', 'Găng Tay'].includes(p.category),
@@ -82,7 +82,7 @@ export const HomePage: React.FC = () => {
       list.sort((a, b) => b.rating - a.rating);
     }
     return list;
-  }, [activeTab, selectedCategory, flashOnly, searchQuery, sortBy]);
+  }, [lang, activeTab, selectedCategory, flashOnly, searchQuery, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PAGE_SIZE));
   const safePage = Math.min(activePage, totalPages);

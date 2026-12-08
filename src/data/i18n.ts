@@ -358,3 +358,186 @@ export const TRANSLATIONS = {
     },
   },
 } as const;
+
+import { Product } from '../types/store';
+
+interface ProductTranslation {
+  name: string;
+  promoText?: string;
+  colorNames: string[];
+  description: string[];
+  careInstructions: string[];
+}
+
+export const PRODUCT_EN: Record<string, ProductTranslation> = {
+  'day-nit-y2k-khoa-kim-loai': {
+    name: 'Y2K Metal Buckle Belt.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Black Silver', 'Charcoal', 'Light Silver'],
+    description: [
+      'Material: Matte-coated premium PU leather resistant to cracking, brushed zinc-alloy Y2K buckle.',
+      'Edgy grommet hole design, easily adjustable for waists from 68cm – 102cm.',
+      'Pairs effortlessly with baggy jeans, cargo pants, and mini skirts for ages 18–25.',
+    ],
+    careInstructions: [
+      'Wipe clean with a soft damp cloth; do not soak or machine wash.',
+      'Store in a cool, dry place away from direct sunlight.',
+      'Hang straight or roll loosely to preserve the belt shape.',
+    ],
+  },
+  'non-luoi-trai-washed-star': {
+    name: 'Washed Star Baseball Cap.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Smoke Grey', 'Washed Black', 'Light Grey'],
+    description: [
+      'Material: Heavyweight cotton twill with vintage wash finish for a natural faded look.',
+      'Minimalist 4-point star embroidery on the front with adjustable brass strap at the back.',
+      'Classic streetwear crown fit, great sun protection and easy everyday styling.',
+    ],
+    careInstructions: [
+      'Hand wash gently in cold water; do not bleach.',
+      'Air dry in the shade; avoid wringing to keep the brim structured.',
+    ],
+  },
+  'khan-choang-len-caro-tim': {
+    name: 'Purple Plaid Knit Scarf.Freesize',
+    colorNames: ['Pastel Purple', 'Dark Charcoal'],
+    description: [
+      'Material: Ultra-soft synthetic cashmere knit, itch-free and anti-pilling.',
+      'Bold pastel purple and cream plaid pattern with delicate fringed ends.',
+      'Generous 200x45cm size to keep warm on campus, city walks, or weekend trips.',
+    ],
+    careInstructions: [
+      'Hand wash in cold water below 30°C with mild fabric softener.',
+      'Dry flat on a mesh rack to prevent stretching.',
+    ],
+  },
+  'dong-ho-chrono-matte-black': {
+    name: 'Chrono Matte Black Watch.40mm',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Matte Black', 'Gunmetal'],
+    description: [
+      'PVD matte-black stainless steel case with scratch-resistant mineral crystal.',
+      'Accurate 3-subdial Quartz Chronograph movement with 5ATM water resistance.',
+      'Soft silicone strap built for both streetwear and smart-casual outfits.',
+    ],
+    careInstructions: [
+      'Avoid direct contact with harsh detergents or perfume.',
+      'Wipe dry after rain or handwashing.',
+    ],
+  },
+  'gang-tay-streetwear-tech-knit': {
+    name: 'Streetwear Tech-Knit Gloves.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Jet Black', 'Dark Grey'],
+    description: [
+      'Material: 4-way stretch Tech-Knit fabric with anti-slip leatherette palm padding.',
+      'Touchscreen-compatible thumb and index fingertips for smooth phone use.',
+      'Minimalist techwear silhouette ideal for commuting and chilly weather.',
+    ],
+    careInstructions: [
+      'Hand wash gently with mild soap.',
+      'Do not tumble dry to protect touchscreen conductive tips.',
+    ],
+  },
+  'day-nit-canvas-khoa-kep': {
+    name: 'Tactical Buckle Canvas Belt.Freesize',
+    colorNames: ['Black', 'Olive Stone'],
+    description: [
+      'Heavy-duty woven canvas webbing paired with a quick-release alloy tactical buckle.',
+      'Hole-free micro-adjustment for a custom fit at any waist size.',
+      'Ideal match for cargo shorts, utility pants, and oversized tees.',
+    ],
+    careInstructions: [
+      'Hand wash the canvas strap if needed and wipe the metal buckle dry.',
+    ],
+  },
+  'khan-choang-len-soc-xanh-kem': {
+    name: 'Cobalt & Cream Striped Scarf.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Cobalt Blue', 'Cream', 'Black'],
+    description: [
+      'Chunky ribbed knit yarn that feels plush and locks in warmth.',
+      'Vibrant cobalt blue & cream stripes for a preppy streetwear look.',
+    ],
+    careInstructions: [
+      'Hand wash in cool water and dry flat to preserve knit elasticity.',
+    ],
+  },
+  'dong-ho-digital-retro-y2k': {
+    name: 'Digital Retro Y2K Watch.38mm',
+    colorNames: ['Retro Silver', 'Matte Black'],
+    description: [
+      'Classic 38mm square dial with Y2K retro charm and polished stainless steel band.',
+      '3ATM splash resistance, LED backlight for night viewing, and up to 3-year battery life.',
+    ],
+    careInstructions: [
+      'Avoid pressing buttons underwater.',
+      'Clean the band and crystal regularly with a microfiber cloth.',
+    ],
+  },
+  'non-bucket-washed-navy': {
+    name: 'Washed Navy Bucket Hat.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Washed Navy', 'Washed Black'],
+    description: [
+      'Soft enzyme-washed denim cotton with a relaxed, sun-shielding brim.',
+      'Packable and lightweight for street strolls, beach days, and festivals.',
+    ],
+    careInstructions: [
+      'Hand wash gently in cold water and air dry.',
+    ],
+  },
+  'gang-tay-ho-ngon-streetwear': {
+    name: 'Fingerless Streetwear Gloves.Freesize',
+    colorNames: ['Jet Black', 'Ash Grey'],
+    description: [
+      'Half-finger knit design for effortless texting, photography, and daily movement.',
+      'Snug ribbed cuffs keep wrists warm while staying breathable.',
+    ],
+    careInstructions: [
+      'Hand wash gently; do not tumble dry on high heat.',
+    ],
+  },
+  'khan-bandana-len-mong': {
+    name: 'Lightweight Knit Bandana Scarf.Freesize',
+    promoText: 'FLASH SALE  |  Buy 2 Get 10% Off • Buy 3 Get 15% Off',
+    colorNames: ['Ice Blue', 'Black', 'Deep Violet'],
+    description: [
+      'Versatile lightweight knit bandana—style around your neck, bag handle, or hair.',
+      'Trendy color palette tailored for denim jackets, bombers, and hoodies.',
+    ],
+    careInstructions: [
+      'Hand wash in cool water; do not wring.',
+    ],
+  },
+  'combo-streetwear-y2k': {
+    name: 'Y2K Streetwear Combo (Cap + Belt).Freesize',
+    promoText: 'FLASH SALE  |  Save 150K on this Combo',
+    colorNames: ['Black Silver', 'Smoke Grey'],
+    description: [
+      'VELO’s #1 bestselling duo: Y2K Metal Buckle Belt + Washed Star Baseball Cap.',
+      'Automatically qualifies for FREE nationwide shipping.',
+    ],
+    careInstructions: [
+      'Refer to individual care instructions included inside the gift box.',
+    ],
+  },
+};
+
+export function localizeProduct(product: Product, lang: Lang): Product {
+  if (lang === 'vi') return product;
+  const tr = PRODUCT_EN[product.id];
+  if (!tr) return product;
+  return {
+    ...product,
+    name: tr.name,
+    promoText: tr.promoText ?? product.promoText,
+    colors: product.colors.map((c, idx) => ({
+      ...c,
+      name: tr.colorNames[idx] || c.name,
+    })),
+    description: tr.description,
+    careInstructions: tr.careInstructions,
+  };
+}
