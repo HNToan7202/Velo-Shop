@@ -162,7 +162,7 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           className="hero-arrow prev"
-          aria-label="Slide trước"
+          aria-label={t.home.prevSlide}
           onClick={() =>
             setSlideIdx(
               (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length,
@@ -174,13 +174,13 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           className="hero-arrow next"
-          aria-label="Slide tiếp theo"
+          aria-label={t.home.nextSlide}
           onClick={() => setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
         >
           ›
         </button>
 
-        <div className="hero-dots" aria-label="Chọn slide">
+        <div className="hero-dots" aria-label={t.home.selectSlide}>
           {HERO_SLIDES.map((s, idx) => (
             <button
               key={s.id}
@@ -222,14 +222,14 @@ export const HomePage: React.FC = () => {
         {(activeTab || selectedCategory || flashOnly || searchQuery) && (
           <div className="filter-chip-active">
             <span>
-              Đang lọc:{' '}
+              {t.home.filtering}{' '}
               {[
                 activeTab === 'non-khan'
-                  ? 'Nón & Khăn'
+                  ? t.nav.hatsScarves
                   : activeTab === 'day-nit-dong-ho'
-                    ? 'Dây Nịt & Đồng Hồ'
+                    ? t.nav.beltsWatches
                     : null,
-                selectedCategory,
+                selectedCategory ? (t.subcategories[selectedCategory] || selectedCategory) : null,
                 flashOnly ? 'Flash Sale' : null,
                 searchQuery ? `"${searchQuery}"` : null,
               ]
@@ -238,7 +238,7 @@ export const HomePage: React.FC = () => {
             </span>
             <button
               type="button"
-              aria-label="Xóa bộ lọc"
+              aria-label={t.home.clearFilter}
               onClick={() => {
                 setSelectedCategory(null);
                 setFlashOnly(false);
@@ -354,7 +354,7 @@ export const HomePage: React.FC = () => {
                       className={`swatch-btn ${activeColorIdx === idx ? 'active' : ''}`}
                       style={{ backgroundColor: c.hex }}
                       title={c.name}
-                      aria-label={`Màu ${c.name}`}
+                      aria-label={`${t.home.colorPrefix} ${c.name}`}
                       onClick={() =>
                         setSelectedCardColor((prev) => ({
                           ...prev,
@@ -377,7 +377,7 @@ export const HomePage: React.FC = () => {
       {filteredProducts.length === 0 && (
         <div style={{ padding: '48px 24px', textAlign: 'center' }}>
           <p style={{ fontSize: '15px', color: '#475569' }}>
-            Không tìm thấy sản phẩm phù hợp.
+            {t.home.emptyText}
           </p>
           <button
             type="button"
@@ -388,17 +388,17 @@ export const HomePage: React.FC = () => {
               setSearchQuery('');
             }}
           >
-            Xem tất cả phụ kiện
+            {t.home.viewAllBtn}
           </button>
         </div>
       )}
 
       {/* Pagination */}
-      <nav className="pagination" aria-label="Phân trang">
+      <nav className="pagination" aria-label={t.home.paginationLabel}>
         <button
           type="button"
           className="page-btn"
-          aria-label="Trang trước"
+          aria-label={t.home.prevPage}
           onClick={() => setActivePage((p) => Math.max(1, p - 1))}
         >
           ‹
@@ -421,7 +421,7 @@ export const HomePage: React.FC = () => {
         <button
           type="button"
           className="page-btn"
-          aria-label="Trang sau"
+          aria-label={t.home.nextPage}
           onClick={() => setActivePage((p) => Math.min(totalPages, p + 1))}
         >
           ›

@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { CartItem, OrderRecord, Product } from '../types/store';
+import { TRANSLATIONS } from '../data/i18n';
 
 interface CheckoutPayload {
   customerName: string;
@@ -208,7 +209,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     size?: string,
     quantity = 1,
   ) => {
-    const selectedColor = colorName || product.colors[0]?.name || 'Mặc định';
+    const t = TRANSLATIONS[lang].toast;
+    const selectedColor = colorName || product.colors[0]?.name || t.defaultColor;
     const selectedSize = size || product.sizes[0] || 'Freesize';
     const cleanName = product.name.replace(/\.(Freesize|40mm|38mm)$/, '');
 
@@ -237,7 +239,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         },
       ];
     });
-    showToast(`Đã thêm "${cleanName}" vào giỏ hàng`);
+    showToast(`${TRANSLATIONS[lang].toast.addedToCartPrefix}${cleanName}${TRANSLATIONS[lang].toast.addedToCartSuffix}`);
   };
 
   const updateQuantity = (
@@ -278,10 +280,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const clearCart = () => setCart([]);
 
   const placeOrder = (payload: CheckoutPayload): OrderRecord => {
+    const t = TRANSLATIONS[lang].toast;
     const randomCode = Math.floor(1000 + Math.random() * 9000);
     const newOrder: OrderRecord = {
       orderId: `#PK-${randomCode}`,
-      createdAt: new Date().toLocaleDateString('vi-VN'),
+      createdAt: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'vi-VN'),
       customerName: payload.customerName,
       phone: payload.phone,
       address: payload.address,
@@ -291,50 +294,53 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       discount: payload.discount,
       shippingFee: payload.shippingFee,
       total: payload.total,
-      status: 'Đã xác nhận • Đang chuẩn bị hàng tại kho TP.HCM',
-      eta: 'Dự kiến giao trong 1–2 ngày làm việc',
+      status: t.confirmedStatus,
+      eta: t.confirmedEta,
     };
     setOrders((prev) => [newOrder, ...prev]);
     const earned = Math.max(10, Math.floor(payload.total / 10000));
     setMemberPoints((prev) => prev + earned);
     setCart([]);
-    showToast(`Đặt hàng thành công (${newOrder.orderId})! +${earned} điểm thưởng`);
+    showToast(`${t.orderPlacedPrefix}${newOrder.orderId}${t.orderPlacedMid}${earned} ${t.orderPlacedSuffix}`);
     return newOrder;
   };
 
   const redeemPoints = (points: number): boolean => {
+    const t = TRANSLATIONS[lang].toast;
     if (memberPoints < points) {
-      showToast('Bạn chưa đủ điểm tích lũy để đổi ưu đãi này!');
+      showToast(t.notEnoughPoints);
       return false;
     }
     setMemberPoints((prev) => prev - points);
-    showToast(`Đổi thành công ${points} điểm! Mã GENZ20 đã sẵn sàng.`);
+    showToast(`${t.redeemSuccessPrefix}${points}${t.redeemSuccessMid}GENZ20${t.redeemSuccessSuffix}`);
     return true;
   };
 
   const applyPromoCode = (code: string): boolean => {
+    const t = TRANSLATIONS[lang].toast;
     const normalized = code.trim().toUpperCase();
     if (normalized === 'GENZ20') {
       setPromoCode('GENZ20');
       setPromoApplied(true);
-      showToast('Áp dụng mã GENZ20 (-20%) thành công!');
+      showToast(t.promoApplied);
       return true;
     }
     setPromoApplied(false);
     setPromoCode(normalized);
-    showToast('Mã giảm giá không hợp lệ. Thử mã GENZ20 nhé!');
+    showToast(t.promoInvalid);
     return false;
   };
 
   const loginUser = (phone: string) => {
+    const t = TRANSLATIONS[lang].toast;
     setUserPhone(phone);
     setIsLoginOpen(false);
-    showToast(`Đăng nhập thành công (${phone})`);
+    showToast(`${t.loginSuccessPrefix}${phone}${t.loginSuccessSuffix}`);
   };
 
   const logoutUser = () => {
     setUserPhone(null);
-    showToast('Đã đăng xuất');
+    showToast(TRANSLATIONS[lang].toast.loggedOut);
   };
 
   return (

@@ -5,33 +5,6 @@ import { TRANSLATIONS, localizeProduct } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ReviewItem } from '../types/store';
 
-const DEFAULT_REVIEWS: ReviewItem[] = [
-  {
-    id: 'rev-1',
-    author: 'Minh Anh • TP.HCM',
-    rating: 5,
-    date: '04/12/2026',
-    variant: 'Đen Bạc • Freesize',
-    comment: 'Form đẹp xỉu, chất liệu dày dặn hơn mong đợi. Mix với quần jeans ống rộng cực kỳ hợp vibe Y2K!',
-  },
-  {
-    id: 'rev-2',
-    author: 'Gia Bảo • Hà Nội',
-    rating: 5,
-    date: '01/12/2026',
-    variant: 'Xám Chì • Freesize',
-    comment: 'Giao hàng nhanh, đóng gói hộp VELO chỉn chu. Áp mã GENZ20 giảm thêm 20% quá hời.',
-  },
-  {
-    id: 'rev-3',
-    author: 'Khánh Vy • Đà Nẵng',
-    rating: 4,
-    date: '28/11/2026',
-    variant: 'Mặc định',
-    comment: 'Màu bên ngoài giống hệt ảnh, đeo/mặc rất thoải mái. Sẽ ủng hộ thêm phụ kiện đợt sale tới.',
-  },
-];
-
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -48,7 +21,11 @@ export const ProductDetailPage: React.FC = () => {
   const [openCare, setOpenCare] = useState(false);
   const [openReturn, setOpenReturn] = useState(false);
 
-  const [reviews, setReviews] = useState<ReviewItem[]>(DEFAULT_REVIEWS);
+  const [customReviews, setCustomReviews] = useState<ReviewItem[]>([]);
+  const reviews = useMemo(
+    () => [...customReviews, ...t.pdp.defaultReviews],
+    [customReviews, t.pdp.defaultReviews],
+  );
   const [reviewAuthor, setReviewAuthor] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
@@ -80,22 +57,22 @@ export const ProductDetailPage: React.FC = () => {
   const handleReviewSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!reviewAuthor.trim() || !reviewComment.trim()) {
-      showToast('Vui lòng nhập tên và nội dung đánh giá!');
+      showToast(t.pdp.reviewError);
       return;
     }
     const newReview: ReviewItem = {
       id: `rev-${Date.now()}`,
       author: reviewAuthor.trim(),
       rating: reviewRating,
-      date: new Date().toLocaleDateString('vi-VN'),
+      date: new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'vi-VN'),
       variant: `${activeColor.name} • ${activeSize}`,
       comment: reviewComment.trim(),
     };
-    setReviews((prev) => [newReview, ...prev]);
+    setCustomReviews((prev) => [newReview, ...prev]);
     setReviewAuthor('');
     setReviewComment('');
     setReviewRating(5);
-    showToast('Cảm ơn bạn đã gửi đánh giá sản phẩm!');
+    showToast(t.pdp.reviewSuccess);
   };
 
   return (
@@ -125,7 +102,7 @@ export const ProductDetailPage: React.FC = () => {
                 className={`pdp-thumb ${selectedImgIdx === idx ? 'active' : ''}`}
                 onClick={() => setSelectedImgIdx(idx)}
               >
-                <img src={imgUrl} alt={`${product.name} ảnh ${idx + 1}`} />
+                <img src={imgUrl} alt={`${product.name} ${t.pdp.imageWord} ${idx + 1}`} />
               </button>
             ))}
           </div>
@@ -136,7 +113,7 @@ export const ProductDetailPage: React.FC = () => {
             {product.isFlashSale && <span className="flash-badge">FLASH SALE</span>}
             <span className="pdp-sku-rating">
               SKU: {product.sku} &nbsp;•&nbsp; ★★★★★ {product.rating.toFixed(1)} (
-              {product.reviewCount + reviews.length - DEFAULT_REVIEWS.length}{' '}
+              {product.reviewCount + customReviews.length}{' '}
               {t.pdp.reviewsWord})
             </span>
           </div>
@@ -166,7 +143,7 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   className={`pdp-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
                   style={{ backgroundColor: c.hex }}
-                  aria-label={`Chọn màu ${c.name}`}
+                  aria-label={`${t.pdp.selectColor} ${c.name}`}
                   onClick={() => setSelectedColorIdx(idx)}
                 />
               ))}
@@ -195,7 +172,7 @@ export const ProductDetailPage: React.FC = () => {
               <div className="qty-stepper">
                 <button
                   type="button"
-                  aria-label="Giảm số lượng"
+                  aria-label={t.pdp.decreaseQty}
                   onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 >
                   −
@@ -203,7 +180,7 @@ export const ProductDetailPage: React.FC = () => {
                 <span>{quantity}</span>
                 <button
                   type="button"
-                  aria-label="Tăng số lượng"
+                  aria-label={t.pdp.increaseQty}
                   onClick={() => setQuantity((q) => Math.min(product.stock, q + 1))}
                 >
                   +
@@ -288,8 +265,8 @@ export const ProductDetailPage: React.FC = () => {
           <div>
             <h2 className="section-heading">{t.pdp.reviewsHeading}</h2>
             <p className="reviews-summary-line">
-              <strong>{product.rating.toFixed(1)}/5</strong> ★★★★★ • Dựa trên{' '}
-              {product.reviewCount + reviews.length - DEFAULT_REVIEWS.length} lượt mua thực tế
+              <strong>{product.rating.toFixed(1)}/5</strong> ★★★★★ • {t.pdp.basedOn}{' '}
+              {product.reviewCount + customReviews.length} {t.pdp.purchases}
             </p>
 
             <div className="reviews-list">
@@ -303,7 +280,7 @@ export const ProductDetailPage: React.FC = () => {
                     </span>
                   </div>
                   <p className="review-meta">
-                    {rev.date} • Phân loại: {rev.variant}
+                    {rev.date} • {t.pdp.variantLabel} {rev.variant}
                   </p>
                   <p className="review-body">{rev.comment}</p>
                 </article>
@@ -315,20 +292,20 @@ export const ProductDetailPage: React.FC = () => {
             <h3>{t.pdp.writeReview}</h3>
             <div className="track-field">
               <label className="track-label" htmlFor="rev-author">
-                Tên của bạn
+                {t.pdp.yourName}
               </label>
               <input
                 id="rev-author"
                 type="text"
                 className="track-input"
-                placeholder="VD: Tuấn Kiệt • TP.HCM"
+                placeholder={t.pdp.namePlaceholder}
                 value={reviewAuthor}
                 onChange={(e) => setReviewAuthor(e.target.value)}
               />
             </div>
 
             <div className="track-field">
-              <span className="track-label">Chọn số sao</span>
+              <span className="track-label">{t.pdp.chooseStars}</span>
               <div className="star-picker">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -345,20 +322,20 @@ export const ProductDetailPage: React.FC = () => {
 
             <div className="track-field">
               <label className="track-label" htmlFor="rev-comment">
-                Cảm nhận về sản phẩm
+                {t.pdp.yourComment}
               </label>
               <textarea
                 id="rev-comment"
                 className="track-input"
                 rows={3}
-                placeholder="Chia sẻ trải nghiệm phối đồ, chất liệu..."
+                placeholder={t.pdp.commentPlaceholder}
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
               />
             </div>
 
             <button type="submit" className="btn-primary-black">
-              GỬI ĐÁNH GIÁ
+              {t.pdp.submitReview}
             </button>
           </form>
         </div>

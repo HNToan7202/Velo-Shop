@@ -22,15 +22,16 @@ export const CartPage: React.FC = () => {
   const t = TRANSLATIONS[lang];
 
   const [promoInput, setPromoInput] = useState(
-    promoApplied ? 'GENZ20  (Đã áp dụng -20%)' : '',
+    promoApplied ? t.cart.promoAppliedText : '',
   );
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [completedOrder, setCompletedOrder] = useState<OrderRecord | null>(null);
 
   const [customerName, setCustomerName] = useState('Đinh Thành Trung');
   const [phone, setPhone] = useState(userPhone || '0903 456 789');
-  const [address, setAddress] = useState('123 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh');
-  const [paymentMethod, setPaymentMethod] = useState('COD (Thanh toán khi nhận hàng)');
+  const [address, setAddress] = useState<string>(t.cart.defaultAddress);
+  const [paymentIdx, setPaymentIdx] = useState(0);
+  const paymentMethod = t.cart.paymentOptions[paymentIdx] || t.cart.paymentOptions[0];
 
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const discount = promoApplied ? Math.round(subtotal * 0.2) : 0;
@@ -42,13 +43,13 @@ export const CartPage: React.FC = () => {
     const rawCode = promoInput.split(' ')[0];
     const ok = applyPromoCode(rawCode);
     if (ok) {
-      setPromoInput('GENZ20  (Đã áp dụng -20%)');
+      setPromoInput(t.cart.promoAppliedText);
     }
   };
 
   const handleOpenCheckout = () => {
     if (cart.length === 0) {
-      showToast('Giỏ hàng của bạn đang trống!');
+      showToast(t.cart.emptyCartToast);
       return;
     }
     setCheckoutOpen(true);
@@ -57,7 +58,7 @@ export const CartPage: React.FC = () => {
   const handleConfirmOrder = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customerName.trim() || !phone.trim() || !address.trim()) {
-      showToast('Vui lòng điền đầy đủ thông tin nhận hàng!');
+      showToast(t.cart.missingInfoToast);
       return;
     }
     const order = placeOrder({
@@ -105,38 +106,38 @@ export const CartPage: React.FC = () => {
             <div className="order-empty-card">
               {completedOrder ? (
                 <div className="order-success-box">
-                  <p className="order-success-badge">ĐẶT HÀNG THÀNH CÔNG</p>
+                  <p className="order-success-badge">{t.cart.orderSuccessBadge}</p>
                   <h3 className="order-success-title">
-                    Mã đơn hàng: {completedOrder.orderId}
+                    {t.cart.orderIdPrefix} {completedOrder.orderId}
                   </h3>
                   <p className="order-success-meta">
-                    Người nhận: <strong>{completedOrder.customerName}</strong> ({completedOrder.phone})
+                    {t.cart.receiverPrefix} <strong>{completedOrder.customerName}</strong> ({completedOrder.phone})
                     <br />
-                    Địa chỉ: {completedOrder.address}
+                    {t.cart.addressPrefix} {completedOrder.address}
                     <br />
-                    Thanh toán: {completedOrder.paymentMethod} • Tổng tiền:{' '}
+                    {t.cart.paymentPrefix} {completedOrder.paymentMethod} • {t.cart.totalPrefix}{' '}
                     <strong>{formatVND(completedOrder.total)}</strong>
                   </p>
                   <div className="order-success-actions">
                     <Link to="/" className="btn-primary-black">
-                      TIẾP TỤC MUA SẮM →
+                      {t.cart.continueShopping}
                     </Link>
                     <button
                       type="button"
                       className="outline-btn"
                       onClick={() => setIsChatOpen(true)}
                     >
-                      📦 Tra cứu đơn trong Chatbot
+                      {t.cart.trackInChat}
                     </button>
                   </div>
                 </div>
               ) : (
                 <>
                   <p style={{ margin: '0 0 16px', color: '#475569', fontSize: '14px' }}>
-                    Giỏ hàng của bạn đang trống.
+                    {t.cart.emptyCart}
                   </p>
                   <Link to="/" className="outline-btn">
-                    TIẾP TỤC MUA SẮM →
+                    {t.cart.continueShopping}
                   </Link>
                 </>
               )}
@@ -176,7 +177,7 @@ export const CartPage: React.FC = () => {
                 <div className="cart-qty-box">
                   <button
                     type="button"
-                    aria-label="Giảm số lượng"
+                    aria-label={t.cart.decreaseQty}
                     onClick={() =>
                       updateQuantity(item.productId, item.colorName, item.size, -1)
                     }
@@ -186,7 +187,7 @@ export const CartPage: React.FC = () => {
                   <span>{item.quantity}</span>
                   <button
                     type="button"
-                    aria-label="Tăng số lượng"
+                    aria-label={t.cart.increaseQty}
                     onClick={() =>
                       updateQuantity(item.productId, item.colorName, item.size, 1)
                     }
@@ -202,7 +203,7 @@ export const CartPage: React.FC = () => {
                 <button
                   type="button"
                   className="cart-remove-btn"
-                  aria-label={`Xóa ${item.name}`}
+                  aria-label={`${t.cart.removeItemPrefix} ${item.name}`}
                   onClick={() =>
                     removeFromCart(item.productId, item.colorName, item.size)
                   }
@@ -277,7 +278,7 @@ export const CartPage: React.FC = () => {
           onClick={() => setCheckoutOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Thông tin giao hàng và thanh toán"
+          aria-label={t.cart.checkoutModalAria}
         >
           <form
             className="modal-card checkout-modal"
@@ -285,7 +286,7 @@ export const CartPage: React.FC = () => {
             onSubmit={handleConfirmOrder}
           >
             <div className="track-sheet-head">
-              <h4>Thông tin giao hàng &amp; Thanh toán</h4>
+              <h4>{t.cart.checkoutTitle}</h4>
               <button
                 type="button"
                 className="track-close-btn"
@@ -297,7 +298,7 @@ export const CartPage: React.FC = () => {
 
             <div className="track-field">
               <label className="track-label" htmlFor="co-name">
-                Họ và tên người nhận
+                {t.cart.receiverName}
               </label>
               <input
                 id="co-name"
@@ -311,7 +312,7 @@ export const CartPage: React.FC = () => {
 
             <div className="track-field">
               <label className="track-label" htmlFor="co-phone">
-                Số điện thoại
+                {t.cart.phone}
               </label>
               <input
                 id="co-phone"
@@ -325,7 +326,7 @@ export const CartPage: React.FC = () => {
 
             <div className="track-field">
               <label className="track-label" htmlFor="co-address">
-                Địa chỉ giao hàng
+                {t.cart.address}
               </label>
               <input
                 id="co-address"
@@ -338,19 +339,15 @@ export const CartPage: React.FC = () => {
             </div>
 
             <div className="track-field">
-              <span className="track-label">Phương thức thanh toán</span>
+              <span className="track-label">{t.cart.paymentMethod}</span>
               <div className="payment-options">
-                {[
-                  'COD (Thanh toán khi nhận hàng)',
-                  'Chuyển khoản VietQR',
-                  'Ví MoMo / VNPay',
-                ].map((method) => (
+                {t.cart.paymentOptions.map((method, idx) => (
                   <label key={method} className="payment-option">
                     <input
                       type="radio"
                       name="paymentMethod"
-                      checked={paymentMethod === method}
-                      onChange={() => setPaymentMethod(method)}
+                      checked={paymentIdx === idx}
+                      onChange={() => setPaymentIdx(idx)}
                     />
                     <span>{method}</span>
                   </label>
@@ -359,12 +356,12 @@ export const CartPage: React.FC = () => {
             </div>
 
             <div className="summary-total-row" style={{ paddingTop: '10px' }}>
-              <span className="summary-total-label">Thanh toán</span>
+              <span className="summary-total-label">{t.cart.payNowLabel}</span>
               <span className="summary-total-val">{formatVND(grandTotal)}</span>
             </div>
 
             <button type="submit" className="btn-primary-black">
-              XÁC NHẬN ĐẶT HÀNG
+              {t.cart.confirmOrder}
             </button>
           </form>
         </div>

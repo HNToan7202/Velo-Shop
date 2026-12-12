@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MOCK_ORDERS, formatVND } from '../data/products';
-import { TRANSLATIONS } from '../data/i18n';
+import { TRANSLATIONS, Lang } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ChatMessage } from '../types/store';
 
@@ -8,29 +8,42 @@ const INITIAL_MESSAGES: ChatMessage[] = [
   {
     id: 'msg-1',
     sender: 'ai',
-    text: 'Chào bạn! Bạn đang tìm dây nịt, nón, khăn choàng, đồng hồ hay găng tay? Mình sẽ giúp bạn chọn phụ kiện & phối đồ cực chất nhé!',
+    text: '',
     time: '21:47:00',
   },
 ];
 
-function buildStylistReply(input: string): string {
+function buildStylistReply(input: string, lang: Lang): string {
   const lower = input.toLowerCase();
-  if (lower.includes('dây nịt') || lower.includes('thắt lưng') || lower.includes('y2k')) {
-    return 'Gợi ý hot nhất là Dây Nịt Y2K Khóa Kim Loại (320.000 đ, đang Flash Sale -24%). Mix cùng quần jeans ống rộng hoặc cargo pants cực kỳ nổi bật!';
+  const c = TRANSLATIONS[lang].chat;
+  if (
+    lower.includes('dây nịt') ||
+    lower.includes('thắt lưng') ||
+    lower.includes('y2k') ||
+    lower.includes('belt')
+  ) {
+    return c.replyBelt;
   }
-  if (lower.includes('nón') || lower.includes('mũ')) {
-    return 'Nón Lưỡi Trai Washed Star (250.000 đ) đang được săn nhiều nhất — chất kaki wash bụi bặm, dễ phối mọi outfit streetwear.';
+  if (lower.includes('nón') || lower.includes('mũ') || lower.includes('cap') || lower.includes('hat')) {
+    return c.replyCap;
   }
-  if (lower.includes('khăn') || lower.includes('len')) {
-    return 'Bạn xem thử Khăn Choàng Len Caro Tím (290.000 đ) hoặc Khăn Bandana & Len Mỏng (180.000 đ) nhé, chất mềm mịn và rất ăn ảnh!';
+  if (lower.includes('khăn') || lower.includes('len') || lower.includes('scarf') || lower.includes('bandana')) {
+    return c.replyScarf;
   }
-  if (lower.includes('đồng hồ')) {
-    return 'VELO có Đồng Hồ Chrono Matte Black 40mm (1.290.000 đ) và Digital Retro Y2K 38mm (890.000 đ). Bạn thích kiểu thể thao hay retro?';
+  if (lower.includes('đồng hồ') || lower.includes('watch') || lower.includes('chrono')) {
+    return c.replyWatch;
   }
-  if (lower.includes('mã') || lower.includes('giảm giá') || lower.includes('ship')) {
-    return 'Đơn từ 499K được MIỄN PHÍ vận chuyển toàn quốc! Bạn nhớ nhập mã GENZ20 ở giỏ hàng để giảm thêm 20% nhé.';
+  if (
+    lower.includes('mã') ||
+    lower.includes('giảm giá') ||
+    lower.includes('ship') ||
+    lower.includes('promo') ||
+    lower.includes('code') ||
+    lower.includes('discount')
+  ) {
+    return c.replyPromo;
   }
-  return 'Cảm ơn bạn đã nhắn VELO AI! Bạn có thể chọn nhanh danh mục Nón, Thắt Lưng Y2K, Khăn Choàng, Đồng Hồ hoặc bấm "📦 Tra cứu đơn hàng" bên dưới để kiểm tra vận đơn.';
+  return c.replyFallback;
 }
 
 export const ChatbotWidget: React.FC = () => {
@@ -57,7 +70,7 @@ export const ChatbotWidget: React.FC = () => {
     const aiMsg: ChatMessage = {
       id: `a-${Date.now() + 1}`,
       sender: 'ai',
-      text: buildStylistReply(trimmed),
+      text: buildStylistReply(trimmed, lang),
       time: now,
     };
     setMessages((prev) => [...prev, userMsg, aiMsg]);
@@ -74,18 +87,18 @@ export const ChatbotWidget: React.FC = () => {
         .map((i) => `${i.name} x${i.quantity}`)
         .join(', ');
       setTrackResult(
-        `Đơn ${liveOrder.orderId}: ${liveOrder.status}. ${liveOrder.eta}. Sản phẩm: ${itemsText} (${formatVND(liveOrder.total)}).`,
+        `${t.chat.orderLabel} ${liveOrder.orderId}: ${liveOrder.status}. ${liveOrder.eta}. ${t.chat.productsLabel} ${itemsText} (${formatVND(liveOrder.total)}).`,
       );
       return;
     }
     const found = MOCK_ORDERS[key];
     if (found) {
       setTrackResult(
-        `Đơn ${found.orderId}: ${found.status}. ${found.eta}. Sản phẩm: ${found.items} (${found.total}).`,
+        `${t.chat.orderLabel} ${found.orderId}: ${found.status}. ${found.eta}. ${t.chat.productsLabel} ${found.items} (${found.total}).`,
       );
     } else {
       setTrackResult(
-        `Đơn ${orderCode.trim() || '#PK-6545'} đang được xử lý tại kho VELO TP.HCM và sẽ bàn giao đơn vị vận chuyển trong hôm nay.`,
+        `${t.chat.orderLabel} ${orderCode.trim() || '#PK-6545'} ${t.chat.orderProcessingSuffix}`,
       );
     }
   };
@@ -111,7 +124,7 @@ export const ChatbotWidget: React.FC = () => {
               type="button"
               className="chatbot-fab"
               onClick={() => setIsChatOpen(true)}
-              aria-label="Mở chat VELO"
+              aria-label={t.chat.openChatAria}
             >
               VELO
             </button>
@@ -119,7 +132,7 @@ export const ChatbotWidget: React.FC = () => {
           </div>
         </>
       ) : (
-        <div className="chatbot-window" role="dialog" aria-label="Stylist AI Tư Vấn">
+        <div className="chatbot-window" role="dialog" aria-label={t.chat.headerTitle}>
           <div className="chatbot-header">
             <div className="chatbot-header-left">
               <div className="chatbot-avatar">VELO</div>
@@ -128,7 +141,7 @@ export const ChatbotWidget: React.FC = () => {
             <button
               type="button"
               className="chatbot-collapse-btn"
-              aria-label="Thu gọn chat"
+              aria-label={t.chat.closeChatAria}
               onClick={() => {
                 setShowTrackOrder(false);
                 setIsChatOpen(false);
@@ -144,7 +157,9 @@ export const ChatbotWidget: React.FC = () => {
                 m.sender === 'ai' ? (
                   <div key={m.id}>
                     <p className="chat-msg-meta">VELO AI &nbsp; {m.time}</p>
-                    <div className="chat-bubble-ai">{m.text}</div>
+                    <div className="chat-bubble-ai">
+                      {m.id === 'msg-1' ? t.chat.welcomeMsg : m.text}
+                    </div>
                   </div>
                 ) : (
                   <div key={m.id} className="chat-bubble-user">
@@ -159,7 +174,7 @@ export const ChatbotWidget: React.FC = () => {
                 <input
                   type="text"
                   className="chatbot-input"
-                  placeholder="Send a message"
+                  placeholder={t.chat.placeholder}
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
                   onKeyDown={(e) => {
@@ -169,7 +184,7 @@ export const ChatbotWidget: React.FC = () => {
                 <button
                   type="button"
                   className="chatbot-send-btn"
-                  aria-label="Gửi tin nhắn"
+                  aria-label={t.chat.sendAria}
                   onClick={handleSend}
                 >
                   ➤
@@ -180,8 +195,8 @@ export const ChatbotWidget: React.FC = () => {
                   type="button"
                   className="chatbot-footer-btn"
                   style={{ fontSize: '18px' }}
-                  title="Gợi ý nhanh mã giảm giá"
-                  onClick={() => setInputText('Có mã giảm giá nào không?')}
+                  title={t.chat.quickPromoTitle}
+                  onClick={() => setInputText(t.chat.quickPromoPrompt)}
                 >
                   ☺
                 </button>
@@ -207,7 +222,7 @@ export const ChatbotWidget: React.FC = () => {
               />
               <form className="track-sheet" onSubmit={handleTrackSubmit}>
                 <div className="track-sheet-head">
-                  <h4>Tra cứu đơn hàng</h4>
+                  <h4>{t.chat.trackTitle}</h4>
                   <button
                     type="button"
                     className="track-close-btn"
@@ -219,13 +234,13 @@ export const ChatbotWidget: React.FC = () => {
 
                 <div className="track-field">
                   <label className="track-label" htmlFor="track-order-id">
-                    Mã đơn hàng:
+                    {t.chat.orderCodeLabel}
                   </label>
                   <input
                     id="track-order-id"
                     type="text"
                     className="track-input"
-                    placeholder="VD: #PK-6545"
+                    placeholder="e.g. #PK-6545"
                     value={orderCode}
                     onChange={(e) => setOrderCode(e.target.value)}
                   />
@@ -243,7 +258,7 @@ export const ChatbotWidget: React.FC = () => {
                           setContactValue('0903 456 789');
                         }}
                       />
-                      Số điện thoại
+                      {t.chat.phoneOpt}
                     </label>
                     <label>
                       <input
@@ -255,7 +270,7 @@ export const ChatbotWidget: React.FC = () => {
                           setContactValue('');
                         }}
                       />
-                      Email
+                      {t.chat.emailOpt}
                     </label>
                   </div>
                   <input
@@ -276,7 +291,7 @@ export const ChatbotWidget: React.FC = () => {
                 )}
 
                 <button type="submit" className="track-submit-btn">
-                  Gửi
+                  {t.chat.submit}
                 </button>
               </form>
             </>

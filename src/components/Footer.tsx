@@ -11,10 +11,10 @@ export const Footer: React.FC = () => {
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !email.includes('@')) {
-      showToast('Vui lòng nhập email hợp lệ!');
+      showToast(t.footer.invalidEmailToast);
       return;
     }
-    showToast(`Đã đăng ký nhận ưu đãi VELO qua ${email.trim()}`);
+    showToast(`${t.footer.subscribedToastPrefix} ${email.trim()}`);
     setEmail('');
   };
 
@@ -113,7 +113,7 @@ export const Footer: React.FC = () => {
       <div className="footer-bottom">
         <p className="footer-wordmark">—VELO—</p>
         <p className="footer-subtext">
-          © 2026 VELO Streetwear Accessories • 123 Nguyễn Huệ, Q.1, TP.HCM
+          {t.footer.copyrightAddress}
         </p>
       </div>
     </footer>

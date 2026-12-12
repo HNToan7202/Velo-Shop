@@ -55,7 +55,7 @@ export const Header: React.FC = () => {
         <button
           type="button"
           className="announcement-arrow"
-          aria-label="Thông báo trước"
+          aria-label={t.header.prevAnnouncement}
           onClick={() => cycleAnnouncement(-1)}
         >
           ‹
@@ -66,7 +66,7 @@ export const Header: React.FC = () => {
         <button
           type="button"
           className="announcement-arrow"
-          aria-label="Thông báo tiếp"
+          aria-label={t.header.nextAnnouncement}
           onClick={() => cycleAnnouncement(1)}
         >
           ›
@@ -77,13 +77,13 @@ export const Header: React.FC = () => {
         <button
           type="button"
           className="mobile-menu-btn"
-          aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
+          aria-label={mobileMenuOpen ? t.header.closeMenu : t.header.openMenu}
           onClick={() => setMobileMenuOpen((p) => !p)}
         >
           {mobileMenuOpen ? '✕' : '☰'}
         </button>
 
-        <nav className="header-nav" aria-label="Điều hướng chính">
+        <nav className="header-nav" aria-label={t.header.mainNavLabel}>
           <button
             type="button"
             className={`nav-link ${
@@ -149,7 +149,7 @@ export const Header: React.FC = () => {
             <Link
               to="/member"
               className="header-icon-btn"
-              title="Trang thành viên & đơn hàng"
+              title={t.nav.member}
             >
               <span>👤</span>
               <span className="login-label">{userPhone}</span>
@@ -169,13 +169,13 @@ export const Header: React.FC = () => {
           <button
             type="button"
             className="header-icon-btn header-icon-emoji"
-            aria-label="Mở Stylist AI Tư Vấn"
+            aria-label={t.chat.headerTitle}
             onClick={() => setIsChatOpen(true)}
           >
             💬
           </button>
 
-          <Link to="/cart" className="cart-link" aria-label="Giỏ hàng">
+          <Link to="/cart" className="cart-link" aria-label={t.cart.breadcrumbCart}>
             <span className="header-icon-emoji">🛍️</span>
             <span>({totalCartCount})</span>
           </Link>
@@ -184,8 +184,8 @@ export const Header: React.FC = () => {
             type="button"
             className="lang-toggle-btn"
             onClick={toggleLang}
-            aria-label="Chuyển đổi ngôn ngữ Tiếng Việt / English"
-            title={lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt'}
+            aria-label={t.header.langToggleAria}
+            title={t.header.langToggleTitle}
           >
             {lang === 'vi' ? 'EN' : 'VI'}
           </button>
@@ -212,7 +212,7 @@ export const Header: React.FC = () => {
       </div>
 
       {mobileMenuOpen && (
-        <nav className="mobile-nav-drawer" aria-label="Menu di động">
+        <nav className="mobile-nav-drawer" aria-label={t.header.mobileNavLabel}>
           <button
             type="button"
             className={`mobile-nav-item ${
