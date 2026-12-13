@@ -68,9 +68,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/belt.png',
     gallery: [
       '/assets/belt.png',
-      '/assets/belt-tactical.png',
-      '/assets/watch.png',
-      '/assets/gloves.png',
     ],
     colors: [
       { name: 'Đen Bạc', hex: '#111827' },
@@ -105,9 +102,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/cap.png',
     gallery: [
       '/assets/cap.png',
-      '/assets/bucket-hat.png',
-      '/assets/scarf.png',
-      '/assets/gloves.png',
     ],
     colors: [
       { name: 'Xám Khói', hex: '#374151' },
@@ -138,9 +132,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/scarf.png',
     gallery: [
       '/assets/scarf.png',
-      '/assets/scarf-stripe.png',
-      '/assets/cap.png',
-      '/assets/gloves.png',
     ],
     colors: [
       { name: 'Tím Pastel', hex: '#2563eb' },
@@ -173,9 +164,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/watch.png',
     gallery: [
       '/assets/watch.png',
-      '/assets/watch-retro.png',
-      '/assets/belt.png',
-      '/assets/gloves.png',
     ],
     colors: [
       { name: 'Matte Black', hex: '#000000' },
@@ -208,9 +196,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gloves.png',
     gallery: [
       '/assets/gloves.png',
-      '/assets/gloves-fingerless.png',
-      '/assets/cap.png',
-      '/assets/watch.png',
     ],
     colors: [
       { name: 'Đen Tuyền', hex: '#111827' },
@@ -240,9 +225,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/belt-tactical.png',
     gallery: [
       '/assets/belt-tactical.png',
-      '/assets/belt.png',
-      '/assets/watch.png',
-      '/assets/cap.png',
     ],
     colors: [
       { name: 'Đen', hex: '#000000' },
@@ -274,9 +256,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/scarf-stripe.png',
     gallery: [
       '/assets/scarf-stripe.png',
-      '/assets/scarf.png',
-      '/assets/bucket-hat.png',
-      '/assets/gloves-fingerless.png',
     ],
     colors: [
       { name: 'Xanh Cobalt', hex: '#2563eb' },
@@ -305,9 +284,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/watch-retro.png',
     gallery: [
       '/assets/watch-retro.png',
-      '/assets/watch.png',
-      '/assets/belt.png',
-      '/assets/cap.png',
     ],
     colors: [
       { name: 'Bạc Retro', hex: '#d1d5db' },
@@ -339,9 +315,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/bucket-hat.png',
     gallery: [
       '/assets/bucket-hat.png',
-      '/assets/cap.png',
-      '/assets/scarf-stripe.png',
-      '/assets/belt-tactical.png',
     ],
     colors: [
       { name: 'Xanh Navy', hex: '#1e3a8a' },
@@ -369,9 +342,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gloves-fingerless.png',
     gallery: [
       '/assets/gloves-fingerless.png',
-      '/assets/gloves.png',
-      '/assets/belt-tactical.png',
-      '/assets/cap.png',
     ],
     colors: [
       { name: 'Đen Tuyền', hex: '#111827' },
@@ -403,8 +373,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/assets/scarf.png',
       '/assets/scarf-stripe.png',
-      '/assets/cap.png',
-      '/assets/belt.png',
     ],
     colors: [
       { name: 'Xanh Nhạt', hex: '#dbeafe' },
@@ -437,8 +405,6 @@ export const PRODUCTS: Product[] = [
     gallery: [
       '/assets/belt.png',
       '/assets/cap.png',
-      '/assets/watch-retro.png',
-      '/assets/bucket-hat.png',
     ],
     colors: [
       { name: 'Đen Bạc', hex: '#111827' },
@@ -469,9 +435,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/balo-sport.jpg',
     gallery: [
       '/assets/balo-sport.jpg',
-      '/assets/balo-den.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
     ],
     colors: [
       { name: 'Đen Xám', hex: '#1f2937' },
@@ -501,9 +464,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/balo-den.jpg',
     gallery: [
       '/assets/balo-den.jpg',
-      '/assets/balo-sport.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
-      '/assets/dai-chay-bo.jpg',
     ],
     colors: [
       { name: 'Xanh Đen', hex: '#0f172a' },
@@ -535,9 +495,7 @@ export const PRODUCTS: Product[] = [
     image: '/assets/mu-luoi-trai-den.jpg',
     gallery: [
       '/assets/mu-luoi-trai-den.jpg',
-      '/assets/mu-sport-den.jpg',
-      '/assets/cap.png',
-      '/assets/kinh-mat-sport.jpg',
+      '/assets/mu-luoi-trai-sport.jpg',
     ],
     colors: [
       { name: 'Đen Xám', hex: '#1f2937' },
@@ -571,9 +529,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/dai-chay-bo.jpg',
     gallery: [
       '/assets/dai-chay-bo.jpg',
-      '/assets/tat-the-thao.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
-      '/assets/kinh-mat-sport.jpg',
     ],
     colors: [
       { name: 'Đen Xám', hex: '#1f2937' },
@@ -605,9 +560,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/bang-co-tay.jpg',
     gallery: [
       '/assets/bang-co-tay.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/tat-the-thao.jpg',
     ],
     colors: [
       { name: 'Đen', hex: '#111827' },
@@ -639,9 +591,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/tat-the-thao.jpg',
     gallery: [
       '/assets/tat-the-thao.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
-      '/assets/gang-tay-the-thao.jpg',
     ],
     colors: [
       { name: 'Đen', hex: '#111827' },
@@ -675,9 +624,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/kinh-mat-sport.jpg',
     gallery: [
       '/assets/kinh-mat-sport.jpg',
-      '/assets/mu-luoi-trai-den.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/balo-sport.jpg',
     ],
     colors: [
       { name: 'Đen Xám', hex: '#1f2937' },
@@ -710,9 +656,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gang-tay-the-thao.jpg',
     gallery: [
       '/assets/gang-tay-the-thao.jpg',
-      '/assets/gloves.png',
-      '/assets/gloves-fingerless.png',
-      '/assets/mu-luoi-trai-den.jpg',
     ],
     colors: [
       { name: 'Đen Xám', hex: '#1f2937' },
@@ -745,9 +688,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/day-nhay.jpg',
     gallery: [
       '/assets/day-nhay.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/tat-the-thao.jpg',
-      '/assets/bang-co-tay.jpg',
     ],
     colors: [
       { name: 'Xanh Đậm', hex: '#1e3a8a' },
@@ -776,9 +716,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/tui-the-thao.jpg',
     gallery: [
       '/assets/tui-the-thao.jpg',
-      '/assets/balo-sport.jpg',
-      '/assets/balo-den.jpg',
-      '/assets/dai-chay-bo.jpg',
     ],
     colors: [
       { name: 'Cam Nhạt', hex: '#fb923c' },
@@ -808,9 +745,6 @@ export const PRODUCTS: Product[] = [
     image: '/assets/khan-microfiber.jpg',
     gallery: [
       '/assets/khan-microfiber.jpg',
-      '/assets/tui-the-thao.jpg',
-      '/assets/dai-chay-bo.jpg',
-      '/assets/balo-sport.jpg',
     ],
     colors: [
       { name: 'Xanh Dương', hex: '#2563eb' },
