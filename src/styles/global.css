@@ -3131,20 +3131,28 @@ input {
 
 @media (max-width: 640px) {
   .hermes-hero {
-    height: 560px;
+    height: 640px;
+    height: min(640px, 88svh);
+    min-height: 520px;
   }
 
+  .hermes-hero-video {
+    object-position: 66% center;
+  }
+
+  /* Ảnh nằm phía trên, chữ nằm dưới trên nền kem mờ dần */
   .hermes-hero-scrim {
     background: linear-gradient(
       180deg,
-      rgba(246, 243, 236, 0.84) 0%,
-      rgba(246, 243, 236, 0.62) 55%,
-      rgba(246, 243, 236, 0.92) 100%
+      rgba(246, 243, 236, 0.1) 0%,
+      rgba(246, 243, 236, 0) 28%,
+      rgba(246, 243, 236, 0.82) 56%,
+      rgba(246, 243, 236, 0.96) 100%
     );
   }
 
   .hermes-hero-inner {
-    padding: 24px 20px 20px;
+    padding: 22px 20px 18px;
   }
 
   .hermes-hero-frame {
@@ -3156,13 +3164,70 @@ input {
     align-items: flex-start;
   }
 
+  .hermes-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    gap: 8px;
+  }
+
+  .hermes-eyebrow-line {
+    width: 20px;
+  }
+
+  .hermes-hero-copy {
+    max-width: 100%;
+    margin: auto 0 18px;
+  }
+
+  .hermes-chapter-kicker {
+    font-size: 10.5px;
+    margin-bottom: 8px;
+  }
+
   .hermes-hero-title {
-    font-size: 34px;
+    font-size: 30px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  .hermes-hero-subtitle {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-bottom: 18px;
+    max-width: 100%;
+  }
+
+  .hermes-primary-cta {
+    padding: 12px 22px;
+    font-size: 11px;
+    min-height: 44px;
+  }
+
+  .hermes-hero-bottom {
+    gap: 12px;
+    padding-right: 64px; /* chừa chỗ cho nút chat nổi */
   }
 
   .hermes-chapters-bar {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .hermes-chapter-label {
+    font-size: 8px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hermes-chapter-num {
+    font-size: 12px;
+  }
+
+  .hermes-play-toggle {
+    width: 40px;
+    height: 40px;
   }
 
   .hermes-objects-grid {
