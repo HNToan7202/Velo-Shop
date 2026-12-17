@@ -39,7 +39,6 @@ export const HomePage: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [videoTime, setVideoTime] = useState(0);
   const [activeChapter, setActiveChapter] = useState(0);
-  const [showFilmModal, setShowFilmModal] = useState(false);
   const [visibleSpreads, setVisibleSpreads] = useState<Record<number, boolean>>({
     0: true,
   });
@@ -85,17 +84,6 @@ export const HomePage: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (!showFilmModal) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setShowFilmModal(false);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [showFilmModal]);
-
   const handleTimeUpdate = () => {
     const v = videoRef.current;
     if (!v) return;
@@ -126,20 +114,6 @@ export const HomePage: React.FC = () => {
     } else {
       v.pause();
       setIsPlaying(false);
-    }
-  };
-
-  const openFilmModal = () => {
-    if (videoRef.current && !videoRef.current.paused) {
-      videoRef.current.pause();
-    }
-    setShowFilmModal(true);
-  };
-
-  const closeFilmModal = () => {
-    setShowFilmModal(false);
-    if (videoRef.current && isPlaying) {
-      videoRef.current.play().catch(() => {});
     }
   };
 
@@ -239,15 +213,6 @@ export const HomePage: React.FC = () => {
               <span className="hermes-eyebrow-line" />
               {ed.eyebrow}
             </span>
-
-            <button
-              type="button"
-              className="hermes-film-pill"
-              onClick={openFilmModal}
-            >
-              <span>▶</span>
-              <span>{ed.watchFilmBtn}</span>
-            </button>
           </div>
 
           <div key={activeChapter} className="hermes-hero-copy">
@@ -809,52 +774,6 @@ export const HomePage: React.FC = () => {
           {seoExpanded ? t.home.showLess : t.home.readMore}
         </button>
       </section>
-
-      {/* Standalone Fashion Campaign MP4 Cinema Modal */}
-      {showFilmModal && (
-        <div
-          className="hermes-film-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          onClick={closeFilmModal}
-        >
-          <div
-            className="hermes-film-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="hermes-film-modal-top">
-              <h3 className="hermes-film-modal-title">
-                VELO — Maison d’Accessoires (2026)
-              </h3>
-              <div className="hermes-film-modal-actions">
-                <a
-                  href="/assets/velo-fashion-film-2026.mp4"
-                  download="VELO-Hermes-Editorial-2026.mp4"
-                  className="hermes-download-link"
-                >
-                  ↓ {ed.downloadMp4}
-                </a>
-                <button
-                  type="button"
-                  className="hermes-modal-close"
-                  aria-label={ed.closeModal}
-                  onClick={closeFilmModal}
-                >
-                  ✕
-                </button>
-              </div>
-            </div>
-            <video
-              className="hermes-film-player"
-              src="/assets/velo-fashion-film-2026.mp4"
-              poster="/assets/editorial-atelier.jpg"
-              controls
-              autoPlay
-              playsInline
-            />
-          </div>
-        </div>
-      )}
     </main>
   );
 };
