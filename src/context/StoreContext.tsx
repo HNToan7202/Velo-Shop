@@ -212,6 +212,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const t = TRANSLATIONS[lang].toast;
     const selectedColor = colorName || product.colors[0]?.name || t.defaultColor;
     const selectedSize = size || product.sizes[0] || 'Freesize';
+    const matchedSwatch = product.colors.find((c) => c.name === selectedColor);
+    const variantImage = matchedSwatch?.image || product.image;
     const cleanName = product.name.replace(/\.(Freesize|40mm|38mm)$/, '');
 
     setCart((prev) => {
@@ -231,7 +233,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         {
           productId: product.id,
           name: cleanName,
-          image: product.image,
+          image: variantImage,
           price: product.price,
           colorName: selectedColor,
           size: selectedSize,

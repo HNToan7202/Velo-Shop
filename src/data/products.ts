@@ -68,15 +68,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/belt.png',
     gallery: [
       '/assets/belt.png',
+      '/assets/variants/day-nit-y2k-khoa-kim-loai-1.jpg',
+      '/assets/variants/day-nit-y2k-khoa-kim-loai-2.jpg',
     ],
     colors: [
-      { name: 'Đen Bạc', hex: '#111827' },
-      { name: 'Xám Chì', hex: '#6b7280' },
-      { name: 'Bạc Nhạt', hex: '#d1d5db' },
+      { name: 'Đen Bạc', hex: '#111827', image: '/assets/belt.png' },
+      { name: 'Xám Chì', hex: '#4B525C', image: '/assets/variants/day-nit-y2k-khoa-kim-loai-1.jpg' },
+      { name: 'Bạc Nhạt', hex: '#9BA3AE', image: '/assets/variants/day-nit-y2k-khoa-kim-loai-2.jpg' },
     ],
     sizes: ['Freesize (95-115cm)', '105cm', '115cm'],
     rating: 4.9,
     reviewCount: 342,
+    soldCount: 1480,
     stock: 120,
     description: [
       'Chất liệu: Da PU cao cấp phủ mờ chống nứt gãy, khóa hợp kim kẽm phay xước phong cách Y2K.',
@@ -102,15 +105,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/cap.png',
     gallery: [
       '/assets/cap.png',
+      '/assets/variants/non-luoi-trai-washed-star-1.jpg',
+      '/assets/variants/non-luoi-trai-washed-star-2.jpg',
     ],
     colors: [
-      { name: 'Xám Khói', hex: '#374151' },
-      { name: 'Đen Washed', hex: '#111827' },
-      { name: 'Ghi Sáng', hex: '#9ca3af' },
+      { name: 'Xám Khói', hex: '#374151', image: '/assets/cap.png' },
+      { name: 'Đen Washed', hex: '#181A1F', image: '/assets/variants/non-luoi-trai-washed-star-1.jpg' },
+      { name: 'Ghi Sáng', hex: '#8C949E', image: '/assets/variants/non-luoi-trai-washed-star-2.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 218,
+    soldCount: 1120,
     stock: 85,
     description: [
       'Chất liệu: Cotton kaki dày dặn xử lý wash vintage tạo hiệu ứng bạc màu tự nhiên.',
@@ -132,14 +138,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/scarf.png',
     gallery: [
       '/assets/scarf.png',
+      '/assets/variants/khan-choang-len-caro-tim-1.jpg',
     ],
     colors: [
-      { name: 'Tím Pastel', hex: '#2563eb' },
-      { name: 'Than Chì', hex: '#1f2937' },
+      { name: 'Tím Pastel', hex: '#A78BFA', image: '/assets/scarf.png' },
+      { name: 'Than Chì', hex: '#333840', image: '/assets/variants/khan-choang-len-caro-tim-1.jpg' },
     ],
     sizes: ['Freesize (200x45cm)'],
     rating: 4.9,
     reviewCount: 164,
+    soldCount: 860,
     stock: 64,
     description: [
       'Chất liệu: Len cashmere tổng hợp siêu mềm mịn, không gây ngứa hay xù lông.',
@@ -164,14 +172,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/watch.png',
     gallery: [
       '/assets/watch.png',
+      '/assets/variants/dong-ho-chrono-matte-black-1.jpg',
     ],
     colors: [
-      { name: 'Matte Black', hex: '#000000' },
-      { name: 'Gunmetal', hex: '#4b5563' },
+      { name: 'Matte Black', hex: '#000000', image: '/assets/watch.png' },
+      { name: 'Gunmetal', hex: '#4E555E', image: '/assets/variants/dong-ho-chrono-matte-black-1.jpg' },
     ],
     sizes: ['40mm'],
     rating: 5.0,
     reviewCount: 412,
+    soldCount: 1940,
     stock: 42,
     description: [
       'Vỏ thép không gỉ mạ đen nhám PVD cao cấp, mặt kính khoáng chống trầy xước.',
@@ -196,14 +206,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gloves.png',
     gallery: [
       '/assets/gloves.png',
+      '/assets/variants/gang-tay-streetwear-tech-knit-1.jpg',
     ],
     colors: [
-      { name: 'Đen Tuyền', hex: '#111827' },
-      { name: 'Xám Đậm', hex: '#374151' },
+      { name: 'Đen Tuyền', hex: '#111827', image: '/assets/gloves.png' },
+      { name: 'Xám Đậm', hex: '#4B525B', image: '/assets/variants/gang-tay-streetwear-tech-knit-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 189,
+    soldCount: 930,
     stock: 95,
     description: [
       'Chất liệu: Dệt kim Tech-Knit co giãn 4 chiều kết hợp đệm da lòng bàn tay chống trượt.',
@@ -225,14 +237,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/belt-tactical.png',
     gallery: [
       '/assets/belt-tactical.png',
+      '/assets/variants/day-nit-canvas-khoa-kep-1.jpg',
     ],
     colors: [
-      { name: 'Đen', hex: '#000000' },
-      { name: 'Rêu Đá', hex: '#78716c' },
+      { name: 'Đen', hex: '#000000', image: '/assets/belt-tactical.png' },
+      { name: 'Rêu Đá', hex: '#636856', image: '/assets/variants/day-nit-canvas-khoa-kep-1.jpg' },
     ],
     sizes: ['Freesize (110cm)', '120cm'],
     rating: 4.7,
     reviewCount: 130,
+    soldCount: 610,
     stock: 74,
     description: [
       'Dây vải canvas dệt dày siêu bền kết hợp khóa tactical hợp kim tháo lắp nhanh.',
@@ -256,15 +270,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/scarf-stripe.png',
     gallery: [
       '/assets/scarf-stripe.png',
+      '/assets/variants/khan-choang-len-soc-xanh-kem-1.jpg',
+      '/assets/variants/khan-choang-len-soc-xanh-kem-2.jpg',
     ],
     colors: [
-      { name: 'Xanh Cobalt', hex: '#2563eb' },
-      { name: 'Kem Sữa', hex: '#f5f5dc' },
-      { name: 'Đen', hex: '#111827' },
+      { name: 'Xanh Cobalt', hex: '#2563eb', image: '/assets/scarf-stripe.png' },
+      { name: 'Kem Sữa', hex: '#C9B99A', image: '/assets/variants/khan-choang-len-soc-xanh-kem-1.jpg' },
+      { name: 'Đen', hex: '#1F2328', image: '/assets/variants/khan-choang-len-soc-xanh-kem-2.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.9,
     reviewCount: 142,
+    soldCount: 740,
     stock: 88,
     description: [
       'Chất liệu len gân dày dặn, mềm mại và giữ nhiệt vượt trội.',
@@ -284,14 +301,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/watch-retro.png',
     gallery: [
       '/assets/watch-retro.png',
+      '/assets/variants/dong-ho-digital-retro-y2k-1.jpg',
     ],
     colors: [
-      { name: 'Bạc Retro', hex: '#d1d5db' },
-      { name: 'Đen Nhám', hex: '#111827' },
+      { name: 'Bạc Retro', hex: '#d1d5db', image: '/assets/watch-retro.png' },
+      { name: 'Đen Nhám', hex: '#25282E', image: '/assets/variants/dong-ho-digital-retro-y2k-1.jpg' },
     ],
     sizes: ['38mm'],
     rating: 4.9,
     reviewCount: 276,
+    soldCount: 1260,
     stock: 55,
     description: [
       'Thiết kế mặt vuông 38mm cổ điển đậm chất retro Y2K, dây thép không gỉ sáng bóng.',
@@ -315,14 +334,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/bucket-hat.png',
     gallery: [
       '/assets/bucket-hat.png',
+      '/assets/variants/non-bucket-washed-navy-1.jpg',
     ],
     colors: [
-      { name: 'Xanh Navy', hex: '#1e3a8a' },
-      { name: 'Đen Washed', hex: '#111827' },
+      { name: 'Xanh Navy', hex: '#1e3a8a', image: '/assets/bucket-hat.png' },
+      { name: 'Đen Washed', hex: '#1D2026', image: '/assets/variants/non-bucket-washed-navy-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 154,
+    soldCount: 820,
     stock: 92,
     description: [
       'Chất liệu denim cotton wash mềm, vành nón rủ tự nhiên che nắng hiệu quả.',
@@ -342,14 +363,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gloves-fingerless.png',
     gallery: [
       '/assets/gloves-fingerless.png',
+      '/assets/variants/gang-tay-ho-ngon-streetwear-1.jpg',
     ],
     colors: [
-      { name: 'Đen Tuyền', hex: '#111827' },
-      { name: 'Xám Tro', hex: '#6b7280' },
+      { name: 'Đen Tuyền', hex: '#111827', image: '/assets/gloves-fingerless.png' },
+      { name: 'Xám Tro', hex: '#68707A', image: '/assets/variants/gang-tay-ho-ngon-streetwear-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.7,
     reviewCount: 112,
+    soldCount: 540,
     stock: 105,
     description: [
       'Thiết kế hở ngón năng động giúp thao tác điện thoại, chụp ảnh cực tiện lợi.',
@@ -369,19 +392,21 @@ export const PRODUCTS: Product[] = [
     discountPercent: 22,
     isFlashSale: true,
     promoText: 'FLASH SALE  |  Mua 02 Giảm 10% • Mua 03 Giảm 15%',
-    image: '/assets/scarf.png',
+    image: '/assets/variants/khan-bandana-len-mong-0.jpg',
     gallery: [
-      '/assets/scarf.png',
-      '/assets/scarf-stripe.png',
+      '/assets/variants/khan-bandana-len-mong-0.jpg',
+      '/assets/variants/khan-bandana-len-mong-1.jpg',
+      '/assets/variants/khan-bandana-len-mong-2.jpg',
     ],
     colors: [
-      { name: 'Xanh Nhạt', hex: '#dbeafe' },
-      { name: 'Đen', hex: '#111827' },
-      { name: 'Tím Đậm', hex: '#6d28d9' },
+      { name: 'Xanh Nhạt', hex: '#7EA8D8', image: '/assets/variants/khan-bandana-len-mong-0.jpg' },
+      { name: 'Đen', hex: '#26292E', image: '/assets/variants/khan-bandana-len-mong-1.jpg' },
+      { name: 'Tím Đậm', hex: '#6D3FB3', image: '/assets/variants/khan-bandana-len-mong-2.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 97,
+    soldCount: 490,
     stock: 110,
     description: [
       'Khăn đa năng chất liệu len mỏng thoáng nhẹ, dễ tạo kiểu buộc cổ, buộc túi hoặc trùm đầu.',
@@ -404,15 +429,17 @@ export const PRODUCTS: Product[] = [
     image: '/assets/belt.png',
     gallery: [
       '/assets/belt.png',
+      '/assets/variants/combo-streetwear-y2k-1.jpg',
       '/assets/cap.png',
     ],
     colors: [
-      { name: 'Đen Bạc', hex: '#111827' },
-      { name: 'Xám Khói', hex: '#374151' },
+      { name: 'Đen Bạc', hex: '#111827', image: '/assets/belt.png' },
+      { name: 'Xám Khói', hex: '#4B525C', image: '/assets/variants/combo-streetwear-y2k-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 5.0,
     reviewCount: 86,
+    soldCount: 680,
     stock: 35,
     description: [
       'Bộ đôi bán chạy nhất VELO gồm Dây Nịt Y2K Khóa Kim Loại và Nón Lưỡi Trai Washed Star.',
@@ -435,14 +462,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/balo-sport.jpg',
     gallery: [
       '/assets/balo-sport.jpg',
+      '/assets/variants/balo-tennis-pickleball-100-bp-1.jpg',
     ],
     colors: [
-      { name: 'Đen Xám', hex: '#1f2937' },
-      { name: 'Xanh Navy', hex: '#1e3a8a' },
+      { name: 'Đen Xám', hex: '#1f2937', image: '/assets/balo-sport.jpg' },
+      { name: 'Xanh Navy', hex: '#1F3A68', image: '/assets/variants/balo-tennis-pickleball-100-bp-1.jpg' },
     ],
     sizes: ['Một cỡ duy nhất'],
     rating: 4.8,
     reviewCount: 839,
+    soldCount: 2450,
     stock: 60,
     description: [
       'Balo thể thao ARTENGO S Team dung tích vừa đủ, thiết kế tối giản mang phong cách sporty.',
@@ -461,17 +490,19 @@ export const PRODUCTS: Product[] = [
     category: 'Balo & Túi',
     price: 199000,
     isFlashSale: false,
-    image: '/assets/balo-den.jpg',
+    image: '/assets/variants/balo-19l-s-team-xanh-den-0.jpg',
     gallery: [
-      '/assets/balo-den.jpg',
+      '/assets/variants/balo-19l-s-team-xanh-den-0.jpg',
+      '/assets/variants/balo-19l-s-team-xanh-den-1.jpg',
     ],
     colors: [
-      { name: 'Xanh Đen', hex: '#0f172a' },
-      { name: 'Xám Tro', hex: '#6b7280' },
+      { name: 'Xanh Đen', hex: '#17253B', image: '/assets/variants/balo-19l-s-team-xanh-den-0.jpg' },
+      { name: 'Xám Tro', hex: '#676E78', image: '/assets/variants/balo-19l-s-team-xanh-den-1.jpg' },
     ],
     sizes: ['Một cỡ duy nhất'],
     rating: 4.8,
     reviewCount: 839,
+    soldCount: 2180,
     stock: 45,
     description: [
       'Balo ARTENGO 19L dung tích lớn, mang theo mọi dụng cụ thể thao trên lưng dễ dàng.',
@@ -495,16 +526,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/mu-luoi-trai-den.jpg',
     gallery: [
       '/assets/mu-luoi-trai-den.jpg',
-      '/assets/mu-luoi-trai-sport.jpg',
+      '/assets/variants/mu-luoi-trai-sport-tc100-1.jpg',
+      '/assets/variants/mu-luoi-trai-sport-tc100-2.jpg',
     ],
     colors: [
-      { name: 'Đen Xám', hex: '#1f2937' },
-      { name: 'Trắng', hex: '#f9fafb' },
-      { name: 'Xanh Navy', hex: '#1e3a8a' },
+      { name: 'Đen Xám', hex: '#1f2937', image: '/assets/mu-luoi-trai-den.jpg' },
+      { name: 'Trắng', hex: '#F3F2EE', image: '/assets/variants/mu-luoi-trai-sport-tc100-1.jpg' },
+      { name: 'Xanh Navy', hex: '#1E3868', image: '/assets/variants/mu-luoi-trai-sport-tc100-2.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 1711,
+    soldCount: 10400,
     stock: 150,
     description: [
       'Mũ thể thao KUIKMA mềm mại siêu nhẹ, bảo vệ mặt khỏi ánh nắng mặt trời.',
@@ -531,11 +564,12 @@ export const PRODUCTS: Product[] = [
       '/assets/dai-chay-bo.jpg',
     ],
     colors: [
-      { name: 'Đen Xám', hex: '#1f2937' },
+      { name: 'Đen Xám', hex: '#1f2937', image: '/assets/dai-chay-bo.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 12041,
+    soldCount: 31200,
     stock: 200,
     description: [
       'Đai chạy bộ KIPRUN đa năng, đựng điện thoại đến 6.5 inch gọn gàng khi vận động.',
@@ -560,14 +594,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/bang-co-tay.jpg',
     gallery: [
       '/assets/bang-co-tay.jpg',
+      '/assets/variants/bang-tran-the-thao-tb100-1.jpg',
     ],
     colors: [
-      { name: 'Đen', hex: '#111827' },
-      { name: 'Trắng', hex: '#f9fafb' },
+      { name: 'Đen', hex: '#111827', image: '/assets/bang-co-tay.jpg' },
+      { name: 'Trắng', hex: '#F3F2EE', image: '/assets/variants/bang-tran-the-thao-tb100-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.8,
     reviewCount: 3930,
+    soldCount: 9400,
     stock: 180,
     description: [
       'Băng trán KUIKMA thấm hút mồ hôi từ trán, ngăn mồ hôi chảy vào mắt khi tập luyện.',
@@ -591,15 +627,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/tat-the-thao.jpg',
     gallery: [
       '/assets/tat-the-thao.jpg',
+      '/assets/variants/tat-chay-bo-run-100-den-1.jpg',
+      '/assets/variants/tat-chay-bo-run-100-den-2.jpg',
     ],
     colors: [
-      { name: 'Đen', hex: '#111827' },
-      { name: 'Trắng', hex: '#f9fafb' },
-      { name: 'Xám', hex: '#6b7280' },
+      { name: 'Đen', hex: '#111827', image: '/assets/tat-the-thao.jpg' },
+      { name: 'Trắng', hex: '#F3F2EE', image: '/assets/variants/tat-chay-bo-run-100-den-1.jpg' },
+      { name: 'Xám', hex: '#737982', image: '/assets/variants/tat-chay-bo-run-100-den-2.jpg' },
     ],
     sizes: ['35/38', '39/42', '43/46'],
     rating: 4.7,
     reviewCount: 27114,
+    soldCount: 58300,
     stock: 300,
     description: [
       'Tất chạy bộ KIPRUN Run 100 chất liệu cotton dệt lưới mịn, thoáng khí tối đa.',
@@ -624,14 +663,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/kinh-mat-sport.jpg',
     gallery: [
       '/assets/kinh-mat-sport.jpg',
+      '/assets/variants/kinh-mat-the-thao-mh100-1.jpg',
     ],
     colors: [
-      { name: 'Đen Xám', hex: '#1f2937' },
-      { name: 'Xanh Đen', hex: '#0f172a' },
+      { name: 'Đen Xám', hex: '#1f2937', image: '/assets/kinh-mat-sport.jpg' },
+      { name: 'Xanh Đen', hex: '#1B3154', image: '/assets/variants/kinh-mat-the-thao-mh100-1.jpg' },
     ],
     sizes: ['Freesize'],
     rating: 4.7,
     reviewCount: 2856,
+    soldCount: 33100,
     stock: 120,
     description: [
       'Kính mát DECATHLON MH100 tròng loại 3 chống 100% tia UV có hại từ mặt trời.',
@@ -656,14 +697,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/gang-tay-the-thao.jpg',
     gallery: [
       '/assets/gang-tay-the-thao.jpg',
+      '/assets/variants/gang-tay-lot-ni-mt100-1.jpg',
     ],
     colors: [
-      { name: 'Đen Xám', hex: '#1f2937' },
-      { name: 'Xám Đậm', hex: '#374151' },
+      { name: 'Đen Xám', hex: '#1f2937', image: '/assets/gang-tay-the-thao.jpg' },
+      { name: 'Xám Đậm', hex: '#5D646E', image: '/assets/variants/gang-tay-lot-ni-mt100-1.jpg' },
     ],
     sizes: ['S', 'M', 'L', 'XL'],
     rating: 4.8,
     reviewCount: 7316,
+    soldCount: 18600,
     stock: 140,
     description: [
       'Găng tay QUECHUA MT100 chất liệu nỉ fleece mềm mại, giữ ấm tuyệt vời mùa lạnh.',
@@ -688,14 +731,16 @@ export const PRODUCTS: Product[] = [
     image: '/assets/day-nhay.jpg',
     gallery: [
       '/assets/day-nhay.jpg',
+      '/assets/variants/day-nhay-cao-su-500-1.jpg',
     ],
     colors: [
-      { name: 'Xanh Đậm', hex: '#1e3a8a' },
-      { name: 'Đỏ', hex: '#dc2626' },
+      { name: 'Xanh Đậm', hex: '#1e3a8a', image: '/assets/day-nhay.jpg' },
+      { name: 'Đỏ', hex: '#A6262C', image: '/assets/variants/day-nhay-cao-su-500-1.jpg' },
     ],
     sizes: ['3m (điều chỉnh được)'],
     rating: 4.6,
     reviewCount: 1435,
+    soldCount: 8200,
     stock: 95,
     description: [
       'Dây nhảy DOMYOS 500 tay cầm cao su chống trượt, dây thép bọc nhựa PVC bền bỉ.',
@@ -716,15 +761,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/tui-the-thao.jpg',
     gallery: [
       '/assets/tui-the-thao.jpg',
+      '/assets/variants/tui-the-thao-chong-nuoc-1.jpg',
+      '/assets/variants/tui-the-thao-chong-nuoc-2.jpg',
     ],
     colors: [
-      { name: 'Cam Nhạt', hex: '#fb923c' },
-      { name: 'Xanh Mint', hex: '#6ee7b7' },
-      { name: 'Đen', hex: '#111827' },
+      { name: 'Cam Nhạt', hex: '#fb923c', image: '/assets/tui-the-thao.jpg' },
+      { name: 'Xanh Mint', hex: '#63BFA4', image: '/assets/variants/tui-the-thao-chong-nuoc-1.jpg' },
+      { name: 'Đen', hex: '#282C33', image: '/assets/variants/tui-the-thao-chong-nuoc-2.jpg' },
     ],
     sizes: ['3L', '6L'],
     rating: 4.6,
     reviewCount: 520,
+    soldCount: 5150,
     stock: 80,
     description: [
       'Túi thể thao DECATHLON chống thấm nước, đựng đồ ướt sau khi tập luyện hay bơi lội.',
@@ -745,15 +793,18 @@ export const PRODUCTS: Product[] = [
     image: '/assets/khan-microfiber.jpg',
     gallery: [
       '/assets/khan-microfiber.jpg',
+      '/assets/variants/khan-tam-microfiber-sport-1.jpg',
+      '/assets/variants/khan-tam-microfiber-sport-2.jpg',
     ],
     colors: [
-      { name: 'Xanh Dương', hex: '#2563eb' },
-      { name: 'Hồng', hex: '#f472b6' },
-      { name: 'Xanh Lá', hex: '#22c55e' },
+      { name: 'Xanh Dương', hex: '#2563eb', image: '/assets/khan-microfiber.jpg' },
+      { name: 'Hồng', hex: '#D66B98', image: '/assets/variants/khan-tam-microfiber-sport-1.jpg' },
+      { name: 'Xanh Lá', hex: '#2F8A5B', image: '/assets/variants/khan-tam-microfiber-sport-2.jpg' },
     ],
     sizes: ['L (80x130cm)', 'XL (110x175cm)'],
     rating: 4.9,
     reviewCount: 1890,
+    soldCount: 6400,
     stock: 70,
     description: [
       'Khăn microfiber NABAIJI siêu nhẹ gấp gọn trong túi đựng nhỏ bằng nắm tay.',
@@ -795,4 +846,12 @@ export const MOCK_ORDERS: Record<
 
 export function formatVND(amount: number): string {
   return `${amount.toLocaleString('vi-VN')} đ`;
+}
+
+export function formatSoldCount(count: number, lang: 'vi' | 'en' = 'vi'): string {
+  if (count >= 10000) {
+    const kVal = (count / 1000).toFixed(1).replace(/\.0$/, '');
+    return lang === 'vi' ? `${kVal.replace('.', ',')}k+` : `${kVal}k+`;
+  }
+  return count.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US');
 }

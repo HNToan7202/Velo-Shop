@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { PRODUCTS, formatVND } from '../data/products';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { PRODUCTS, formatSoldCount, formatVND } from '../data/products';
 import { TRANSLATIONS, localizeProduct } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 import { ReviewItem } from '../types/store';
 
 export const ProductDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { lang, addToCart, showToast } = useStore();
   const t = TRANSLATIONS[lang];
@@ -20,6 +21,7 @@ export const ProductDetailPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1);
   const [openCare, setOpenCare] = useState(false);
   const [openReturn, setOpenReturn] = useState(false);
+  const [relatedCardColor, setRelatedCardColor] = useState<Record<string, number>>({});
 
   const [customReviews, setCustomReviews] = useState<ReviewItem[]>([]);
   const reviews = useMemo(
@@ -31,12 +33,39 @@ export const ProductDetailPage: React.FC = () => {
   const [reviewComment, setReviewComment] = useState('');
 
   useEffect(() => {
-    setSelectedImgIdx(0);
-    setSelectedColorIdx(0);
+    const paramColor = Number(searchParams.get('color') || 0);
+    const safeColorIdx =
+      Number.isFinite(paramColor) && paramColor >= 0 && paramColor < product.colors.length
+        ? paramColor
+        : 0;
+    setSelectedColorIdx(safeColorIdx);
+    const swatchImg = product.colors[safeColorIdx]?.image;
+    const gIdx = swatchImg ? product.gallery.indexOf(swatchImg) : 0;
+    setSelectedImgIdx(gIdx >= 0 ? gIdx : 0);
     setSelectedSizeIdx(0);
     setQuantity(1);
     window.scrollTo(0, 0);
-  }, [product.id]);
+  }, [product.id, searchParams]);
+
+  const handleSelectColor = (idx: number) => {
+    setSelectedColorIdx(idx);
+    const swatchImg = product.colors[idx]?.image;
+    if (swatchImg) {
+      const gIdx = product.gallery.indexOf(swatchImg);
+      if (gIdx >= 0) {
+        setSelectedImgIdx(gIdx);
+      }
+    }
+  };
+
+  const handleSelectThumb = (idx: number) => {
+    setSelectedImgIdx(idx);
+    const thumbUrl = product.gallery[idx];
+    const matchedColorIdx = product.colors.findIndex((c) => c.image === thumbUrl);
+    if (matchedColorIdx >= 0) {
+      setSelectedColorIdx(matchedColorIdx);
+    }
+  };
 
   const relatedProducts = useMemo(() => {
     const sameCat = PRODUCTS.filter(
@@ -90,8 +119,10 @@ export const ProductDetailPage: React.FC = () => {
         <div className="pdp-gallery" data-name="GalleryColumn">
           <div className="pdp-main-img">
             <img
-              src={product.gallery[selectedImgIdx] || product.image}
-              alt={product.name}
+              key={product.gallery[selectedImgIdx] || activeColor?.image || product.image}
+              src={product.gallery[selectedImgIdx] || activeColor?.image || product.image}
+              alt={`${product.name} - ${activeColor?.name || ''}`}
+              className="lux-variant-fade"
             />
           </div>
           <div className="pdp-thumbs">
@@ -100,7 +131,7 @@ export const ProductDetailPage: React.FC = () => {
                 key={`${imgUrl}-${idx}`}
                 type="button"
                 className={`pdp-thumb ${selectedImgIdx === idx ? 'active' : ''}`}
-                onClick={() => setSelectedImgIdx(idx)}
+                onClick={() => handleSelectThumb(idx)}
               >
                 <img src={imgUrl} alt={`${product.name} ${t.pdp.imageWord} ${idx + 1}`} />
               </button>
@@ -110,11 +141,16 @@ export const ProductDetailPage: React.FC = () => {
 
         <div className="pdp-info" data-name="ProductInfoColumn">
           <div className="pdp-meta-row">
-            {product.isFlashSale && <span className="flash-badge">FLASH SALE</span>}
+            {product.discountPercent ? (
+              <span className="flash-badge" style={{ background: '#1c1917', letterSpacing: '0.1em' }}>
+                {t.home.privilegeBadge} −{product.discountPercent}%
+              </span>
+            ) : null}
             <span className="pdp-sku-rating">
-              SKU: {product.sku} &nbsp;•&nbsp; ★★★★★ {product.rating.toFixed(1)} (
-              {product.reviewCount + customReviews.length}{' '}
-              {t.pdp.reviewsWord})
+              SKU: {product.sku} &nbsp;•&nbsp; ★ {product.rating.toFixed(1)} (
+              {product.reviewCount + customReviews.length} {t.pdp.reviewsWord})
+              &nbsp;•&nbsp; {t.pdp.soldWord}{' '}
+              {formatSoldCount(product.soldCount, lang)}
             </span>
           </div>
 
@@ -143,8 +179,9 @@ export const ProductDetailPage: React.FC = () => {
                   type="button"
                   className={`pdp-swatch ${selectedColorIdx === idx ? 'active' : ''}`}
                   style={{ backgroundColor: c.hex }}
+                  title={c.name}
                   aria-label={`${t.pdp.selectColor} ${c.name}`}
-                  onClick={() => setSelectedColorIdx(idx)}
+                  onClick={() => handleSelectColor(idx)}
                 />
               ))}
             </div>
@@ -343,28 +380,104 @@ export const ProductDetailPage: React.FC = () => {
 
       {/* Related Products */}
       <section className="pdp-extra-section">
-        <h2 className="section-heading" style={{ marginBottom: '20px' }}>
+        <h2
+          className="section-heading"
+          style={{
+            marginBottom: '24px',
+            fontFamily: 'var(--font-editorial)',
+            fontSize: '30px',
+            fontWeight: 500,
+          }}
+        >
           {t.pdp.relatedHeading}
         </h2>
-        <div className="product-grid">
-          {relatedProducts.map((rel) => (
-            <article key={rel.id} className="product-card">
-              <div className="product-media">
-                <Link to={`/product/${rel.id}`}>
-                  <img src={rel.image} alt={rel.name} />
-                </Link>
-                {rel.isFlashSale && rel.promoText && (
-                  <div className="promo-strip">{rel.promoText}</div>
-                )}
-              </div>
-              <div className="product-info">
-                <p className="product-price">{formatVND(rel.price)}</p>
-                <Link to={`/product/${rel.id}`} className="product-title">
-                  {rel.name}
-                </Link>
-              </div>
-            </article>
-          ))}
+        <div className="lux-product-grid" style={{ padding: 0 }}>
+          {relatedProducts.map((rel) => {
+            const relColorIdx = relatedCardColor[rel.id] ?? 0;
+            const relColor = rel.colors[relColorIdx] || rel.colors[0];
+            const relImg = relColor?.image || rel.image;
+            const relHref =
+              relColorIdx > 0
+                ? `/product/${rel.id}?color=${relColorIdx}`
+                : `/product/${rel.id}`;
+            const dotIdx = rel.name.lastIndexOf('.');
+            const cleanTitle =
+              dotIdx > 4 ? rel.name.slice(0, dotIdx).trim() : rel.name;
+            return (
+              <article key={rel.id} className="lux-product-card">
+                <div className="lux-product-media">
+                  <Link
+                    to={relHref}
+                    className="lux-product-img-link"
+                  >
+                    <img
+                      key={relImg}
+                      src={relImg}
+                      alt={`${cleanTitle} - ${relColor?.name || ''}`}
+                      className="lux-variant-fade"
+                    />
+                  </Link>
+                  {rel.discountPercent ? (
+                    <span className="lux-privilege-tag">
+                      {t.home.privilegeBadge} −{rel.discountPercent}%
+                    </span>
+                  ) : null}
+                </div>
+                <div className="lux-product-body">
+                  <div className="lux-product-top-meta">
+                    <span className="lux-product-category">
+                      {t.subcategories[rel.category] || rel.category}
+                    </span>
+                    <div className="lux-swatch-row">
+                      {rel.colors.map((c, idx) => (
+                        <button
+                          key={c.name}
+                          type="button"
+                          className={`lux-swatch-dot ${relColorIdx === idx ? 'active' : ''}`}
+                          style={{ backgroundColor: c.hex }}
+                          title={c.name}
+                          aria-label={`${t.home.colorPrefix} ${c.name}`}
+                          onClick={() =>
+                            setRelatedCardColor((prev) => ({
+                              ...prev,
+                              [rel.id]: idx,
+                            }))
+                          }
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <Link
+                    to={relHref}
+                    className="lux-product-title"
+                  >
+                    {cleanTitle}
+                  </Link>
+                  <div className="lux-price-row">
+                    <span className="lux-price-current">
+                      {formatVND(rel.price)}
+                    </span>
+                    {rel.originalPrice && (
+                      <span className="lux-price-original">
+                        {formatVND(rel.originalPrice)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="lux-social-proof">
+                    <span className="lux-rating-pill">
+                      <span className="lux-star">★</span> {rel.rating.toFixed(1)}
+                      <span className="lux-review-num">
+                        ({rel.reviewCount})
+                      </span>
+                    </span>
+                    <span className="lux-sold-count">
+                      {t.home.soldLabel} {formatSoldCount(rel.soldCount, lang)}
+                    </span>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
     </main>

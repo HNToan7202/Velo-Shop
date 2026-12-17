@@ -1,6 +1,7 @@
 export interface ColorSwatch {
   name: string;
   hex: string;
+  image?: string;
 }
 
 export interface Product {
@@ -19,6 +20,7 @@ export interface Product {
   sizes: string[];
   rating: number;
   reviewCount: number;
+  soldCount: number;
   stock: number;
   description: string[];
   careInstructions: string[];
