@@ -3726,3 +3726,158 @@ input {
     font-size: 17px;
   }
 }
+
+/* ==========================================================================
+   Luxury header: line icons, hairline search, serif wordmark
+   ========================================================================== */
+.main-header {
+  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+}
+
+.header-logo {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+}
+
+.nav-link {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.nav-link.active {
+  font-weight: 600;
+  border-bottom: 1px solid #1c1917;
+}
+
+.header-actions {
+  gap: 18px;
+}
+
+.lux-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #1c1917;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.header-icon-btn,
+.cart-link {
+  background: none;
+  border: none;
+  padding: 6px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header-icon-btn:hover,
+.cart-link:hover {
+  opacity: 0.6;
+}
+
+.header-icon-btn .login-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -1px;
+  right: -3px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #1c1917;
+  color: #f6f3ec;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 15px;
+  text-align: center;
+  letter-spacing: 0;
+}
+
+.search-box {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.35);
+  border-radius: 0;
+  height: 36px;
+  width: 230px;
+  padding: 0 2px;
+  gap: 10px;
+  flex-direction: row-reverse;
+  transition: border-color 0.25s ease;
+}
+
+.search-box:focus-within {
+  border-bottom-color: #1c1917;
+}
+
+.search-input {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.lang-toggle-btn {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  border-left: 1px solid rgba(28, 25, 23, 0.25);
+  padding-left: 14px;
+}
+
+.lang-toggle-btn:hover {
+  background: transparent;
+  color: #8c5e3c;
+}
+
+.mobile-search-bar {
+  background: #f6f3ec;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.08);
+  padding: 6px 16px 4px;
+}
+
+.mobile-search-box {
+  height: 40px;
+}
+
+@media (max-width: 640px) {
+  .header-logo {
+    font-size: 22px;
+    letter-spacing: 0.26em;
+    padding-left: 0.26em;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .lux-icon {
+    width: 19px;
+    height: 19px;
+  }
+
+  .lang-toggle-btn {
+    padding-left: 10px;
+    margin-left: 4px;
+    font-size: 10px;
+  }
+}

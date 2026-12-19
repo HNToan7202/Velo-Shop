@@ -4,6 +4,30 @@ import { ANNOUNCEMENTS } from '../data/products';
 import { TRANSLATIONS } from '../data/i18n';
 import { useStore } from '../context/StoreContext';
 
+const IconSearch = () => (
+  <svg className="lux-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.5 4.5" />
+  </svg>
+);
+const IconUser = () => (
+  <svg className="lux-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="8.5" r="3.6" />
+    <path d="M4.5 20c.8-3.6 3.8-5.6 7.5-5.6s6.7 2 7.5 5.6" />
+  </svg>
+);
+const IconChat = () => (
+  <svg className="lux-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 5.5h16v10.5H9.5L5.5 19.5V16H4z" />
+  </svg>
+);
+const IconBag = () => (
+  <svg className="lux-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 8h14l-1 12H6z" />
+    <path d="M9 8V6.5a3 3 0 016 0V8" />
+  </svg>
+);
+
 export const Header: React.FC = () => {
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [phoneInput, setPhoneInput] = useState('0903 456 789');
@@ -142,7 +166,7 @@ export const Header: React.FC = () => {
                 }
               }}
             />
-            <span aria-hidden="true">🔍</span>
+            <IconSearch />
           </div>
 
           {userPhone ? (
@@ -151,7 +175,7 @@ export const Header: React.FC = () => {
               className="header-icon-btn"
               title={t.nav.member}
             >
-              <span>👤</span>
+              <IconUser />
               <span className="login-label">{userPhone}</span>
             </Link>
           ) : (
@@ -161,23 +185,25 @@ export const Header: React.FC = () => {
               aria-label={t.header.login}
               onClick={() => setIsLoginOpen(true)}
             >
-              <span>👤</span>
+              <IconUser />
               <span className="login-label">{t.header.login}</span>
             </button>
           )}
 
           <button
             type="button"
-            className="header-icon-btn header-icon-emoji"
+            className="header-icon-btn"
             aria-label={t.chat.headerTitle}
             onClick={() => setIsChatOpen(true)}
           >
-            💬
+            <IconChat />
           </button>
 
           <Link to="/cart" className="cart-link" aria-label={t.cart.breadcrumbCart}>
-            <span className="header-icon-emoji">🛍️</span>
-            <span>({totalCartCount})</span>
+            <IconBag />
+            {totalCartCount > 0 && (
+              <span className="cart-badge">{totalCartCount}</span>
+            )}
           </Link>
 
           <button
@@ -207,7 +233,7 @@ export const Header: React.FC = () => {
               }
             }}
           />
-          <span aria-hidden="true">🔍</span>
+          <IconSearch />
         </div>
       </div>
 
